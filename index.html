@@ -1,235 +1,51 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#080d12" />
-  <meta name="description" content="Isa Ali — Web development and e-commerce projects, from Shopify order tracking to shipping automation." />
-  <meta property="og:title" content="Isa Ali | Web Development &amp; E-commerce" />
-  <meta property="og:description" content="Explore my web apps and e-commerce tools for managing orders, inventory, and deliveries." />
-  <meta property="og:type" content="website" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="styles.css" />
-  <title>Isa Ali | Web Development &amp; E-commerce</title>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <div class="ambient ambient-green" aria-hidden="true"></div>
-  <div class="ambient ambient-purple" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Isa Ali - back to home"><span class="brand-symbol">&lt;/&gt;</span><span class="brand-text">isa<span class="accent">.</span>ali</span><span class="brand-tag">/ dev_portfolio</span></a>
-      <nav class="desktop-nav" id="main-nav" aria-label="Main navigation">
-        <a href="#about"><span>01.</span> about</a>
-        <a href="#projects"><span>02.</span> projects</a>
-        <a href="#skills"><span>03.</span> stack</a>
-        <a href="#experience"><span>04.</span> experience</a>
-        <a href="#contact"><span>05.</span> contact</a>
-      </nav>
-      <div class="header-controls">
-        <button class="rgb-toggle" id="rgb-toggle" type="button" aria-pressed="true" aria-label="Turn RGB accent colors off" title="Toggle RGB gaming accent colors">
-          <span class="rgb-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>RGB</span>
-          <span class="rgb-power" aria-hidden="true"></span>
-        </button>
-        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero section" id="home">
-      <div class="hero-gridlines" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-left reveal">
-          <div class="hero-status"><span class="live-pulse"></span><span>BAHRAIN / WEB DEVELOPMENT &amp; E-COMMERCE / ICT STUDENT</span></div>
-          <p class="micro-path"><span class="path-dollar">$</span> ~/isa-ali/portfolio <span class="path-chevron">&gt;</span> <span class="path-function">whoami</span><span class="blink-caret">_</span></p>
-          <h1>CODE FOR<br />THE <span class="hero-green">REAL</span><br /><span class="outline-word">WORLD.</span></h1>
-          <p class="hero-copy">I'm <strong>Isa Ali</strong>, an ICT student at Bahrain Polytechnic focused on <strong>web development and e-commerce</strong>. I build tools that help teams manage Shopify orders, check inventory, and track deliveries.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-green"><span class="btn-icon">&lt;/&gt;</span> EXPLORE PROJECTS <span class="arrow">&rarr;</span></a>
-            <a href="resume.pdf" download class="btn btn-ghost"><span class="btn-icon">&darr;</span> DOWNLOAD CV</a>
-          </div>
-          <div class="hero-side-note"><span class="tiny-line"></span> SOFTWARE DEVELOPMENT <span class="tiny-sep">/</span> E-COMMERCE <span class="tiny-sep">/</span> AUTOMATION</div>
-        </div>
-        <div class="hero-right reveal">
-          <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-          <div class="terminal-window">
-            <div class="terminal-topbar">
-              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span class="terminal-path">isa@portfolio: ~</span>
-              <span class="terminal-top-extra">[ zsh ]</span>
-            </div>
-            <div class="terminal-tabs" role="tablist" aria-label="Terminal views">
-              <button type="button" class="terminal-tab is-selected" role="tab" aria-selected="true" aria-controls="tab-profile" id="profile-tab" data-terminal-tab="profile">profile.json</button>
-              <button type="button" class="terminal-tab" role="tab" aria-selected="false" aria-controls="tab-focus" id="focus-tab" data-terminal-tab="focus" tabindex="-1">focus.log</button>
-              <span class="tab-spacer"></span><span class="terminal-indicator"><i></i> SYSTEM READY</span>
-            </div>
-            <div class="terminal-body">
-              <div class="terminal-pane" id="tab-profile" role="tabpanel" aria-labelledby="profile-tab">
-                <p class="terminal-command"><span class="prompt">isa@local</span><span class="terminal-muted">:~$</span> cat profile.json</p>
-                <div class="code-lines"><div><span class="punct">{</span></div>
-                  <div class="indent"><span class="code-key">"name"</span><span class="punct">: </span><span class="code-string">"Isa Ali"</span><span class="punct">,</span></div>
-                  <div class="indent"><span class="code-key">"focus"</span><span class="punct">: </span><span class="code-string">"Web Dev &amp; E-commerce"</span><span class="punct">,</span></div>
-                  <div class="indent"><span class="code-key">"education"</span><span class="punct">: </span><span class="code-string">"Bahrain Polytechnic"</span><span class="punct">,</span></div>
-                  <div class="indent"><span class="code-key">"interests"</span><span class="punct">: [</span></div>
-                  <div class="indent-two"><span class="code-string">"Software Development"</span><span class="punct">,</span></div>
-                  <div class="indent-two"><span class="code-string">"Automation"</span><span class="punct">,</span></div>
-                  <div class="indent-two"><span class="code-string">"E-commerce Systems"</span></div>
-                  <div class="indent"><span class="punct">],</span></div>
-                  <div class="indent"><span class="code-key">"approach"</span><span class="punct">: </span><span class="code-string">"Build what matters"</span></div>
-                  <div><span class="punct">}</span></div></div>
-                <p class="terminal-next"><span class="prompt">isa@local</span><span class="terminal-muted">:~$</span> <span class="terminal-cursor"></span></p>
-              </div>
-              <div class="terminal-pane" id="tab-focus" role="tabpanel" aria-labelledby="focus-tab" hidden>
-                <p class="terminal-command"><span class="prompt">isa@local</span><span class="terminal-muted">:~$</span> tail -f focus.log</p>
-                <div class="log-lines">
-                  <p><span class="log-ok">[OK]</span> Shopify operations &amp; localization</p>
-                  <p><span class="log-ok">[OK]</span> Workflow automation &amp; reporting</p>
-                  <p><span class="log-ok">[DONE]</span> Perfume Card Agent / live on Cloudflare</p>
-                   <p><span class="log-ok">[DONE]</span> Inventory verification / web + browser extension</p>
-                  <p><span class="log-ok">[DONE]</span> BHO delivery portal / production ready</p>
-                  <p><span class="log-info">[LEARN]</span> React / Supabase / system design</p>
-                  <div class="log-divider"></div>
-                  <p class="log-comment">// turning operational problems</p>
-                  <p class="log-comment">// into practical software solutions</p>
-                </div>
-                <p class="terminal-next"><span class="prompt">isa@local</span><span class="terminal-muted">:~$</span> <span class="terminal-cursor"></span></p>
-              </div>
-            </div>
-            <div class="terminal-footer"><span><i class="footer-circle"></i> ENVIRONMENT: PORTFOLIO</span><span>UTF-8 &nbsp; / &nbsp; EN</span></div>
-          </div>
-          <div class="floating-badge" aria-hidden="true"><span class="floating-icon">{ }</span><span><strong>BUILD / IMPROVE</strong><small>always iterating_</small></span></div>
-        </div>
-      </div>
-      <div class="container hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span class="hero-coordinate">26.2 N / 50.5 E &nbsp; // &nbsp; BH</span></div>
-    </section>
-
-    <div class="signal-bar" aria-label="Professional focus areas"><div class="container signal-inner"><span><b>01</b> WEB DEVELOPMENT</span><i></i><span><b>02</b> SYSTEM INTEGRATION</span><i></i><span><b>03</b> E-COMMERCE OPERATIONS</span><i></i><span><b>04</b> PROCESS AUTOMATION</span></div></div>
-
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-        <div class="section-intro reveal"><span class="section-kicker"><span class="section-dash">//</span> 01 / ABOUT_ME</span><h2>Not just code.<br /><span class="text-green">Better systems.</span></h2><p class="section-aside">Understanding both the technology and the people using it.</p></div>
-        <div class="about-content reveal"><div class="about-mark" aria-hidden="true">&lt;about&gt;</div><p>My background combines <strong>web development and hands-on e-commerce operations</strong>. I study ICT and programming at Bahrain Polytechnic while building web apps, browser extensions, and automation tools for practical workflows.</p><p>I enjoy finding the repetitive or complicated parts of a workflow, understanding why they happen, and building something that makes the process clearer and easier.</p>
-          <div class="about-facts"><div><span>LOCATION</span><strong>Bahrain</strong></div><div><span>CURRENT ROLE</span><strong>Operations &amp; Systems</strong></div><div><span>MAIN INTEREST</span><strong>Building useful software</strong></div></div>
-          <div class="about-mark about-mark-end" aria-hidden="true">&lt;/about&gt;</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section projects-section" id="projects"><div class="container">
-      <div class="section-header reveal"><div><span class="section-kicker"><span class="section-dash">//</span> 02 / PROJECTS_DIRECTORY</span><h2>Selected <span class="text-green">builds.</span></h2></div></div>
-      <div class="projects-grid">
-        <article class="project-card project-feature reveal">
-          <div class="project-topline"><span class="project-index">/projects/01</span><span class="project-state state-build"><i></i> COMPLETED</span></div>
-          <div class="featured-inner"><div class="featured-info"><span class="project-category">FEATURED PROJECT // WEB APP</span><h3><span>BHO</span></h3><div class="project-tagline">Delivery Management Portal</div><p>A completed role-based delivery management portal that centralizes order intake, assignments, delivery tracking, settlements, audit history, and operational actions in one workflow.</p><div class="chip-list"><span>React</span><span>Supabase</span><span>Shopify Flow</span><span>Cloudflare Pages</span><span>Role-based access</span></div><button class="project-more" type="button" data-project="bho">VIEW CASE STUDY <span aria-hidden="true">&nearr;</span></button></div>
-          <div class="feature-visual" aria-label="Illustrative delivery workflow diagram"><div class="visual-top"><span class="path-light">&gt;_</span> delivery_flow.tsx <span class="visual-preview">SYSTEM READY</span></div><div class="visual-workflow"><div class="flow-item"><span class="flow-no">01</span><b>Order added</b><small>new</small></div><span class="join-arrow">&rarr;</span><div class="flow-item"><span class="flow-no">02</span><b>Assigned</b><small>agent</small></div><span class="join-arrow">&rarr;</span><div class="flow-item flow-active"><span class="flow-no">03</span><b>Delivered</b><small>updated</small></div></div><div class="visual-code"><span><i></i> status: production_ready</span><span><i></i> role_access: enabled</span><span><i></i> private_data: excluded</span></div><div class="visual-bottom"><span><i></i> SYSTEM FLOW</span><span>01 / 03</span></div></div></div>
-        </article>
-        <article class="project-card mini-project reveal"><div class="project-topline"><span class="project-index">/projects/02</span><span class="mini-mark mark-purple">&lt;/&gt;</span></div><span class="project-category">E-COMMERCE / SYSTEMS</span><h3>Shopify Regional Operations</h3><p>Product management, market localization, pricing workflows, and storefront improvements across regional operations.</p><div class="small-ui regional-ui" aria-hidden="true"><div class="ui-heading">commerce.config <span>● ● ●</span></div><div class="region-row"><span>STORE DATA</span><b>SYNCED</b></div><div class="region-row"><span>LOCALIZATION</span><b>AR / EN</b></div><div class="region-row"><span>MARKET SETTINGS</span><b>CONFIGURED</b></div></div><div class="chip-list"><span>Shopify</span><span>Localization</span><span>Operations</span></div><button class="project-more" type="button" data-project="shopify">VIEW DETAILS <span aria-hidden="true">&nearr;</span></button></article>
-        <article class="project-card mini-project reveal"><div class="project-topline"><span class="project-index">/projects/03</span><span class="mini-mark mark-cyan">&lt;*&gt;</span></div><span class="project-category">AUTOMATION / INTEGRATIONS</span><h3>Back-in-Stock Notifications</h3><p>A bilingual request workflow connecting unavailable Shopify products to WhatsApp and email stock alerts.</p><div class="small-ui notification-ui" aria-hidden="true"><span>OUT OF STOCK</span><div class="notify-steps"><b>Request</b><em>&rarr;</em><b>Restock</b><em>&rarr;</em><b class="notify-done">Notify</b></div><span class="notification-output">CHANNELS: WHATSAPP / EMAIL</span></div><div class="chip-list"><span>JavaScript</span><span>Shopify</span><span>Interakt</span></div><button class="project-more" type="button" data-project="notify">VIEW DETAILS <span aria-hidden="true">&nearr;</span></button></article>
-        <article class="project-card mini-project reveal"><div class="project-topline"><span class="project-index">/projects/04</span><span class="mini-mark mark-green">[ ]</span></div><span class="project-category">DATA / OPERATIONAL TOOLS</span><h3>Reporting &amp; Inventory Tools</h3><p>Shipment reports, receiving checks, and inventory tracking tools designed to turn operational data into clear decisions.</p><div class="small-ui report-ui" aria-hidden="true"><div class="report-label">report_overview <span>EXAMPLE DATA</span></div><div class="chart-grid"><div style="--bar:39%"></div><div style="--bar:58%"></div><div style="--bar:45%"></div><div style="--bar:81%"></div><div style="--bar:70%"></div><div style="--bar:93%"></div><div style="--bar:75%"></div></div></div><div class="chip-list"><span>Google Sheets</span><span>Excel</span><span>Reporting</span></div><button class="project-more" type="button" data-project="reporting">VIEW DETAILS <span aria-hidden="true">&nearr;</span></button></article>
-        <article class="project-card shortage-project reveal">
-          <div class="project-topline"><span class="project-index">/projects/05</span><span class="project-state shortage-state"><i></i> INTERNAL WEB APP</span></div>
-          <div class="shortage-inner">
-            <div class="shortage-info">
-              <span class="project-category">WORKFLOW AUTOMATION // OPERATIONS</span>
-              <h3>Shortage <span>Request App</span></h3>
-              <p>A practical internal web app that helps store teams request missing perfumes, select the right sizes and quantities, and manage shortages in one organized workflow instead of scattered manual sheets.</p>
-              <div class="chip-list"><span>Google Apps Script</span><span>Google Sheets</span><span>JavaScript</span><span>Operations</span></div>
-              <button class="project-more" type="button" data-project="shortage">HOW IT WORKS <span aria-hidden="true">&nearr;</span></button>
-            </div>
-            <div class="shortage-visual" aria-label="Illustrative shortage request workflow">
-              <div class="shortage-visual-top"><span><b>&gt;_</b> shortage_request.flow</span><span>CONCEPT UI</span></div>
-              <div class="shortage-steps">
-                <div class="shortage-step"><span>01 / SEARCH</span><strong>Perfume</strong><small>Find an item</small></div>
-                <div class="shortage-step"><span>02 / REQUEST</span><strong>Size + Qty</strong><small>Submit shortage</small></div>
-                <div class="shortage-step shortage-step-done"><span>03 / REVIEW</span><strong>Track + PDF</strong><small>Organize requests</small></div>
-              </div>
-              <div class="shortage-visual-bottom"><span><i></i> CENTRALIZED REQUESTS</span><span>PRIVATE DATA EXCLUDED</span></div>
-            </div>
-          </div>
-        </article>
-        <article class="project-card shortage-project card-agent-project reveal">
-          <div class="project-topline"><span class="project-index">/projects/06</span><span class="project-state state-complete"><i></i> COMPLETED · INTERNAL</span></div>
-          <div class="shortage-inner">
-            <div class="shortage-info">
-              <span class="project-category">CANVA API // WEB AUTOMATION</span>
-              <h3>Perfume Card <span>Agent</span></h3>
-              <p>A completed internal web app that streamlines preparing categorized design cards for retail branches. It uses secure integrations, name-matching and review tools, and organized design-file generation, without exposing company data.</p>
-              <div class="chip-list"><span>JavaScript</span><span>Canva OAuth / API</span><span>Cloudflare Pages</span><span>D1 Database</span><span>GitHub</span></div>
-              <div class="project-actions">
-                <button class="project-more" type="button" data-project="cardAgent">VIEW CASE STUDY <span aria-hidden="true">&nearr;</span></button>
-              </div>
-              <p class="project-access-note">INTERNAL PROJECT / SOURCE AND COMPANY DATA NOT PUBLIC</p>
-            </div>
-            <div class="shortage-visual" aria-label="Illustrative overview of the completed perfume card automation workflow">
-              <div class="shortage-visual-top"><span><b>&gt;_</b> perfume_card_agent.run</span><span>COMPLETED / 2026</span></div>
-              <div class="shortage-steps">
-                <div class="shortage-step"><span>01 / INPUT</span><strong>Branch List</strong><small>Categorized input</small></div>
-                <div class="shortage-step"><span>02 / MATCH</span><strong>Canva Sync</strong><small>Verify card matches</small></div>
-                <div class="shortage-step shortage-step-done"><span>03 / OUTPUT</span><strong>Print File</strong><small>Organized output</small></div>
-              </div>
-              <div class="shortage-visual-bottom"><span><i></i> COMPLETED + TESTED</span><span>PRIVATE COMPANY DATA EXCLUDED</span></div>
-            </div>
-          </div>
-        </article>
-        <article class="project-card shortage-project inventory-project reveal">
-          <div class="project-topline"><span class="project-index">/projects/07</span><span class="project-state state-complete"><i></i> COMPLETED · PRIVATE WORKFLOW</span></div>
-          <div class="shortage-inner">
-            <div class="shortage-info">
-              <span class="project-category">WEB APPLICATION // BROWSER EXTENSION</span>
-              <h3>Inventory <span>Verification Tool</span></h3>
-              <p>A browser-based tool for comparing submitted receiving lists with authorized inventory reports, highlighting quantity differences, and making ambiguous item matching and reporting easier.</p>
-              <div class="chip-list"><span>JavaScript</span><span>Chrome Extension</span><span>Client-side matching</span><span>Cloudflare Pages</span></div>
-              <button class="project-more" type="button" data-project="inventoryVerification">VIEW CASE STUDY <span aria-hidden="true">&nearr;</span></button>
-              <p class="project-access-note">PUBLIC OVERVIEW ONLY / NO COMPANY DATA OR INTERNAL LINKS</p>
-            </div>
-            <div class="shortage-visual" aria-label="Conceptual inventory verification flow without real company records">
-              <div class="shortage-visual-top"><span><b>&gt;_</b> inventory_check.flow</span><span>CONCEPT UI</span></div>
-              <div class="shortage-steps">
-                <div class="shortage-step"><span>01 / INPUT</span><strong>Item List</strong><small>Submitted items</small></div>
-                <div class="shortage-step"><span>02 / CHECK</span><strong>Compare</strong><small>Quantities + names</small></div>
-                <div class="shortage-step shortage-step-done"><span>03 / REVIEW</span><strong>Resolve + Print</strong><small>Clear results</small></div>
-              </div>
-              <div class="shortage-visual-bottom"><span><i></i> BROWSER-BASED TOOL</span><span>NO LIVE RECORDS SHOWN</span></div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div></section>
-
-    <section class="section skills-section" id="skills"><div class="container">
-      <div class="section-header reveal"><div><span class="section-kicker"><span class="section-dash">//</span> 03 / SKILLS_MATRIX</span><h2>My <span class="gradient-text">toolkit.</span></h2></div><p>Software skills and operational platforms that I use to solve problems, build interfaces, and improve processes.</p></div>
-      <div class="skill-grid">
-        <div class="skill-card reveal"><div class="skill-top"><span class="skill-code">01 / development</span><span class="skill-symbol">&lt;/&gt;</span></div><h3>Code &amp; Web</h3><div class="skill-pills"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Chrome Extensions</span><span>Git / GitHub</span></div></div>
-        <div class="skill-card reveal"><div class="skill-top"><span class="skill-code">02 / data-systems</span><span class="skill-symbol">{ }</span></div><h3>Data &amp; Backend</h3><div class="skill-pills"><span>Supabase</span><span>SQL</span><span>Firebase</span><span>Systems integration</span><span>Data reporting</span></div></div>
-        <div class="skill-card reveal"><div class="skill-top"><span class="skill-code">03 / platforms</span><span class="skill-symbol">#</span></div><h3>Business Platforms</h3><div class="skill-pills"><span>Shopify</span><span>Interakt</span><span>POS systems</span><span>Google Sheets</span><span>Excel</span></div></div>
-        <div class="skill-card reveal"><div class="skill-top"><span class="skill-code">04 / operations</span><span class="skill-symbol">&gt;_</span></div><h3>Operations</h3><div class="skill-pills"><span>Workflow automation</span><span>Logistics</span><span>Process improvement</span><span>Asana</span><span>Team coordination</span></div></div>
-      </div>
-    </div></section>
-
-    <section class="section experience-section" id="experience"><div class="container">
-      <div class="section-header reveal"><div><span class="section-kicker"><span class="section-dash">//</span> 04 / EXPERIENCE.LOG</span><h2>Where I <span class="text-green">leveled up.</span></h2></div><p>Building technical knowledge alongside hands-on experience in real business environments.</p></div>
-      <div class="experience-list">
-        <article class="experience-row reveal"><div class="experience-when">2026 <span>&rarr;</span> NOW</div><div class="experience-line"><i></i></div><div class="experience-main"><span class="experience-company">ALBAYAN PERFUMES</span><h3>Operations &amp; Systems Coordinator</h3><p>Work across Shopify administration, process automation, system improvements, reporting, and logistics coordination.</p><div class="experience-tags"><span>E-COMMERCE</span><span>SYSTEMS</span><span>WORKFLOWS</span></div></div></article>
-        <article class="experience-row reveal"><div class="experience-when">2025 <span>&rarr;</span> 2026</div><div class="experience-line"><i></i></div><div class="experience-main"><span class="experience-company">ALBAYAN PERFUMES</span><h3>Logistics Employee</h3><p>Supported order tracking, shipments, inventory movements, store records, and day-to-day operations.</p><div class="experience-tags"><span>LOGISTICS</span><span>INVENTORY</span></div></div></article>
-        <article class="experience-row reveal"><div class="experience-when">2024 <span>&rarr;</span> 2025</div><div class="experience-line"><i></i></div><div class="experience-main"><span class="experience-company">AYDER RESTAURANT</span><h3>Cashier / POS Operator</h3><p>Handled POS transactions, payments, customer requests, and retail service operations.</p><div class="experience-tags"><span>POS</span><span>CUSTOMER SERVICE</span></div></div></article>
-      </div>
-    </div></section>
-
-    <section class="section education-section" id="education"><div class="container education-grid reveal"><div><span class="section-kicker"><span class="section-dash">//</span> 05 / EDUCATION</span><h2>Learning is part<br />of the <span class="text-green">build.</span></h2></div><div class="education-card"><div class="education-cap"><span>ACADEMIC PROFILE</span><span class="edu-icon">//</span></div><span class="education-date">2022 - PRESENT</span><h3>Bahrain Polytechnic</h3><p>Bachelor's Degree in Progress<br />Information &amp; Communication Technology / Programming</p><div class="edu-gpa"><span>GPA</span><strong>3.19</strong></div></div></div></section>
-
-    <section class="section contact-section" id="contact"><div class="container">
-      <div class="contact-panel reveal"><div class="contact-sheen" aria-hidden="true"></div><span class="section-kicker"><span class="section-dash">//</span> 06 / CONTACT.SH</span><p class="contact-command"><span>$</span> ./contact.sh</p><h2>Get in<br /><span class="text-green">touch.</span></h2><p class="contact-copy">Have a question or inquiry? Feel free to contact me directly through WhatsApp, phone, or email.</p><div class="contact-direct"><span>PHONE / WHATSAPP</span><a href="tel:+97337117493" aria-label="Call Isa Ali at +973 3711 7493">+973 3711 7493</a></div>
-        <div class="contact-buttons"><a href="https://wa.me/97337117493" target="_blank" rel="noopener noreferrer" class="btn btn-green" aria-label="Message Isa Ali on WhatsApp">WHATSAPP <span class="arrow">&nearr;</span></a><a href="tel:+97337117493" class="btn btn-ghost" aria-label="Call Isa Ali directly">CALL ME <span class="arrow">&rarr;</span></a><a href="mailto:isahussain2040@gmail.com" class="btn btn-ghost">EMAIL ME <span class="arrow">&rarr;</span></a><a href="https://github.com/1sa2li" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GITHUB <span class="arrow">&nearr;</span></a><a href="https://www.linkedin.com/in/isa-ali-a72969291" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LINKEDIN <span class="arrow">&nearr;</span></a></div></div>
-    </div></section>
-  </main>
-  <footer class="site-footer"><div class="container footer-inner"><a href="#home" class="footer-brand">&lt;/&gt; ISA ALI<span>.</span></a><span>DESIGNED FOR THE REAL WORLD &nbsp; // &nbsp; BUILT WITH HTML, CSS &amp; JS</span><a href="#home" class="footer-top">BACK TO TOP &uarr;</a></div></footer>
-
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><div class="dialog-top"><span class="section-kicker"><span class="section-dash">//</span> PROJECT_CASE_STUDY</span><button type="button" class="dialog-close" aria-label="Close project details">&times;</button></div><h2 id="dialog-title"></h2><p id="dialog-description"></p><h3>PROJECT HIGHLIGHTS</h3><ul id="dialog-points"></ul><p class="dialog-note">Project details are shared at a high level. Private business information, customer data, and API credentials are not included.</p></div></dialog>
-
-  <script src="app.js" defer></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Isa Ali | Web Development &amp; E-Commerce Operations</title>
+<meta name="description" content="Explore Isa Ali’s web applications for delivery, retail, inventory and shipping through interactive demos. Based in Bahrain.">
+<meta property="og:title" content="Isa Ali | Web Development &amp; E-Commerce Operations">
+<meta property="og:description" content="Try four interactive projects built around day-to-day retail and logistics work.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://1sa2li.github.io/isa-portfolio/preview.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio.js"></script></head>
+<body><a href="#projects" class="skip">Skip to projects</a>
+<header><div class="wrap spread">
+<a class="brand" href="#home"><img width="35" height="35" src="mark.svg" alt="">Isa Ali</a>
+<nav id="menu"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<button id="theme" aria-label="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span>Light</span></button>
+<button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i data-i="menu"></i></button>
+</div></header>
+<main>
+<svg width="0" height="0" style="position:absolute;width:0;height:0"><defs><filter id="night" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0275 0.1922 0.4431 0.4745 0.5412 0.7882 0.9412"/><feFuncG type="table" tableValues="0.0588 0.2667 0.5216 0.6 0.6667 0.8627 0.9804"/><feFuncB type="table" tableValues="0.0941 0.3294 0.5882 0.6784 0.7412 0.9098 1.0"/></feComponentTransfer></filter><filter id="day" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0706 0.251 0.5137 0.7294 0.8 0.8863 1.0"/><feFuncG type="table" tableValues="0.1373 0.3216 0.5843 0.8196 0.8863 0.9333 1.0"/><feFuncB type="table" tableValues="0.2039 0.3961 0.6471 0.8706 0.9294 0.9647 1.0"/></feComponentTransfer></filter></defs></svg>
+<section id="home" class="wrap">
+<div class="portrait"><img src="portrait0.webp" alt="Isa Ali" fetchpriority="high"></div>
+<div class="copy"><div class="location"><i data-i="pin"></i>Bahrain &nbsp; / &nbsp; 2026</div>
+<h1><span>Isa Ali</span>Portfolio</h1>
+<h2>Web Development &amp; E-Commerce Operations</h2>
+<div class="row"><a class="btn primary" href="#projects">Explore my work <i data-i="arrow"></i></a><a class="btn" href="resume.pdf" download><i data-i="download"></i>Download CV</a></div>
+<div class="row socials"><a href="https://www.linkedin.com/in/isa-ali-a72969291"><i data-i="in"></i>LinkedIn</a><a href="https://github.com/1sa2li"><i data-i="git"></i>GitHub</a></div></div>
+</section>
+<section id="projects"><div class="wrap">
+<div class="eyebrow">01 &nbsp; / &nbsp; Selected work</div><div class="spread title"><h2>Featured projects<span>.</span></h2><small>Interactive demos · Sample data</small></div>
+<div id="work"></div>
+<h3>More work</h3>
+<details><summary>Inventory Verification Tool</summary>Built a web app and Chrome extension to compare receiving lists with inventory reports, flag quantity differences and review uncertain matches before printing. Built with JavaScript and Cloudflare Pages.</details>
+<details><summary>Perfume Card Agent</summary>Connected categorized branch lists to Canva through OAuth and the Canva API. Staff can review name matches before generating print files. Built with JavaScript, Cloudflare Pages and D1.</details>
+<details><summary>Shortage Request App</summary>Replaced scattered sheets with a searchable request form for product sizes and quantities, a review queue and PDF output using Google Apps Script and Sheets.</details>
+<details><summary>Shopify Regional Operations</summary>Managed regional pricing, product information and Arabic and English storefront content in Shopify.</details>
+<details><summary>Back-in-Stock Notifications</summary>Connected bilingual Shopify requests to WhatsApp and email alerts using JavaScript and Interakt.</details>
+</div></section>
+<section id="about" class="wrap split"><div><div class="eyebrow">02 &nbsp; / &nbsp; About me</div><h2>From operations to code<span>.</span></h2>
+<p>I’m a programming student at Bahrain Polytechnic. Working with Shopify orders and stock records taught me where time gets lost between teams. When I build a tool, I start by watching how people do the task and asking what they need at the next step.</p></div>
+<div class="paper"><div class="eyebrow">Education</div><h3>Bahrain Polytechnic</h3>Bachelor’s in Information &amp; Communication Technology · Programming<p>2022 – Present &nbsp; / &nbsp; GPA 3.19</p></div></section>
+<section id="experience" class="wrap"><h2>Experience<span>.</span></h2>
+<div class="job"><b>2026 – Present</b><div><h3>Operations &amp; Systems Coordinator</h3>Albayan Perfumes<p>I manage Shopify workflows, coordinate logistics and build internal tools for inventory checks, customer notifications and reporting.</p></div></div>
+<div class="job"><b>2025 – 2026</b><div><h3>Logistics Employee</h3>Albayan Perfumes<p>I tracked orders and shipments, checked stock movements and maintained store records.</p></div></div>
+<div class="job"><b>2024 – 2025</b><div><h3>Cashier / POS Operator</h3>Ayder Restaurant<p>I handled payments, customer requests and daily point-of-sale transactions.</p></div></div></section>
+<section id="skills" class="wrap"><h2>Skills<span>.</span></h2><div id="tools"></div></section>
+<section id="contact"><div class="wrap"><div class="eyebrow">Contact · Bahrain</div><h2>Get in touch<span>.</span></h2>
+<a href="mailto:isahussain2040@gmail.com">isahussain2040@gmail.com ↗</a>
+<div class="row"><a href="tel:+97337117493">+973 3711 7493</a><a href="https://wa.me/97337117493">WhatsApp</a><a href="resume.pdf" download>Download CV</a></div></div></section>
+</main>
+<dialog aria-labelledby="heading"><div class="spread bar"><b id="heading"></b><button aria-label="Close" id="close">×</button></div><div id="stage"></div><div id="controls" class="row"></div></dialog>
+</body></html>
