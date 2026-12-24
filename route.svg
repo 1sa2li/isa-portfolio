@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 266">
+<defs>
+<pattern id="blocks" width="85" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="85" height="74" fill="#e9edf3"/><path fill="none" stroke="white" stroke-width="3" d="M0 0H85V74H0Z M0 28H85M31 0V74M62 28V74M0 56H31"/></pattern>
+<pattern id="city" href="#blocks" patternTransform="rotate(23)"/>
+</defs>
+<rect width="600" height="266" fill="url(#blocks)"/>
+<path fill="url(#city)" d="M230 0H600V266H420L368 151H264Z"/>
+<path fill="#c6e4fe" d="M0 0H600V181L551 204 525 174 537 145 499 119 479 82 433 90 419 63 357 69 343 54 291 69 282 45 243 56 220 27 149 48 140 24 101 37 83 19 0 44Z"/>
+<path fill="#cfe8d9" d="M174 105l42-14 8 28-42 14zM304 209l32-10 8 28-32 10zM443 156l33 14-10 22-35-14zM23 179l23-7 7 27-23 7z"/>
+<g fill="none" stroke="white" stroke-width="8"><path d="M0 152L275 65 407 101 600 20M55 0L146 266M0 230L284 143 377 143 600 246M209 266L290 142 250 0M354 266L399 134 452 21M445 266L544 53"/><path stroke-width="5" d="M0 65L600 240M0 261L318 165 548 266M124 0L210 266M0 202L278 116 413 122 527 172"/></g>
+<g font-family="Arial,sans-serif" font-size="14" fill="#576781" font-weight="bold"><text x="69" y="96">Seef</text><text x="282" y="103" font-size="18">Manama</text><text x="445" y="225">Juffair</text><text x="160" y="237">Sanabis</text><text x="478" y="35" fill="#659acc" font-weight="normal">Bahrain Bay</text></g>
+<path id="line" d="M103 194L229 155Q237 152 238 144L242 133Q243 128 252 130L293 143H367Q374 143 378 137L394 110Q397 105 404 103L467 78" fill="none" stroke="#2058ed" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="103" cy="194" r="10" stroke="#2058ed" stroke-width="5" fill="white"/>
+<path fill="#2058ed" stroke="white" stroke-width="2" d="M467 82Q449 65 449 55a18 18 0 1 1 36 0Q485 65 467 82"/><circle cx="467" cy="55" r="6" fill="white"/>
+</svg>
