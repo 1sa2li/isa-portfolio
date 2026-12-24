@@ -1,5 +1,43 @@
 (()=>{
 const stage=$('#stage'),controls=$('#controls')
+let soundOn=true,context,clip,lastStep,source
+try{soundOn=localStorage.getItem('isa-step-sound')!=='off'}catch{}
+const toggleSound=document.createElement('button')
+toggleSound.type='button'
+toggleSound.style.cssText='width:44px;padding:0'
+function updateSound(){
+ toggleSound.title=soundOn?'Mute step sounds':'Enable step sounds'
+ toggleSound.setAttribute('aria-label',toggleSound.title)
+ toggleSound.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="'+(soundOn?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6')+'"/></svg>'
+}
+function prepareSound(){
+ if(!soundOn)return
+ try{
+ if(!context){
+ context=new (window.AudioContext||window.webkitAudioContext)()
+ clip=fetch('step.wav').then(r=>r.arrayBuffer()).then(b=>context.decodeAudioData(b)).catch(()=>null)
+ }
+ if(context.state!=='running')context.resume().catch(()=>{})
+ }catch{}
+}
+async function stepSound(){
+ if(!soundOn||!clip||document.hidden)return
+ const buffer=await clip
+ if(!buffer||!modal.open||!soundOn||document.hidden)return
+ source?.stop()
+ source=context.createBufferSource()
+ source.buffer=buffer
+ source.connect(context.destination)
+ source.start()
+}
+toggleSound.onclick=()=>{
+ soundOn=!soundOn
+ try{localStorage.setItem('isa-step-sound',soundOn?'on':'off')}catch{}
+ if(soundOn)prepareSound()
+ else source?.stop()
+ updateSound()
+}
+
 const flows=[
  ['Order received|Check the items and payment method.','Prepare order|Pick both items and preview the slip.','Assign driver|Select an available agent.','Out for delivery|Follow the driver across Manama.','Confirm delivery|Choose the outcome and record any failure.','Financial settlement|Check the delivery date before submitting the transfer.'],
  ['Shipment issues|Search and select a flagged order.','Choose carrier|Route the request to a shipping team.','Issue type|Choose a template for this case.','Draft generated|Review the message created from the order.','Send preview|Simulate sending to the selected carrier.','Request history|Check the communication timeline.','Resolution|Close the request after a reply.'],
@@ -19,7 +57,7 @@ const orders=['S-302 · Riffa','S-303 · Seef','S-304 · Hidd']
 const days=['18 Dec','17 Dec']
 let kind,step,data,history,playing,timer,done,started,map,frame,serial=14,invoices=[],generation=0
 function reset(){
- step=0;history=[];done=started=playing=false
+ lastStep=0;step=0;history=[];done=started=playing=false
  data={picked:0,agent:agents[0],outcome:outcomes[0],reason:'No answer',date:days[0],phase:0,progress:0,
  query:'',filter:'All',order:orders[0],carrier:carriers[0],issue:types[0],sent:false,closed:false,
  search:'',qty:[0,0,0],price:[...prices],customer:'Demo shopper',email:'shopper@example.test',method:'Cash',
@@ -135,6 +173,8 @@ function controlBar(){
  (done?'':btn('next',step===flows[kind].length-1?'Finish':'Next step'))
 }
 function render(){
+ if(lastStep!==step)stepSound()
+ lastStep=step
  cleanup()
  const flow=flows[kind], [title,help]=flow[step].split('|')
  $('#heading').textContent=projects[kind][0]
@@ -231,6 +271,7 @@ function pause(){
 function click(e){
  const key=e.target.closest('[data-do]')?.dataset.do
  if(!key)return
+ prepareSound()
  if(key==='play'){
  if(done)reset()
  if(playing){pause();return}
@@ -275,8 +316,11 @@ stage.onchange=e=>{
 window.runDemo=i=>{
  if(!flows[i])return
  kind=i;reset()
+ updateSound()
+ $('#close').before(toggleSound)
+ prepareSound()
  stage.onclick=controls.onclick=click
- modal.onclose=()=>{if(modal.open)return;cleanup();stage.onclick=controls.onclick=null;modal.onclose=null}
+ modal.onclose=()=>{if(modal.open)return;toggleSound.remove();cleanup();stage.onclick=controls.onclick=null;modal.onclose=null}
  modal.showModal();render();stage.scrollTop=0
 }
 })()

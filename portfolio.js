@@ -56,7 +56,7 @@ let demoScript
 function demo(i){
  if(!demoScript)demoScript=new Promise(resolve=>{
  const s=document.createElement('script')
- s.onload=resolve;s.src='simulators.js?v=2';document.head.append(s)
+ s.onload=resolve;s.src='simulators.js?v=3';document.head.append(s)
  })
  demoScript.then(()=>window.runDemo(i))
 }
