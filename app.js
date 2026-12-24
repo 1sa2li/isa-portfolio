@@ -66,6 +66,34 @@ tabs.forEach((tab, i) => {
 });
 
 // Reveal on scroll. Reduced-motion users see everything immediately.
+// Render the public workflow example before binding reveal and dialog events.
+const projectGrid = document.querySelector('.projects-grid');
+if (projectGrid && !document.getElementById('shipment-emails')) {
+  projectGrid.insertAdjacentHTML('beforeend', `
+        <article class="project-card shortage-project reveal" id="shipment-emails">
+          <div class="project-topline"><span class="project-index">/projects/08</span><span class="project-state state-complete"><i></i> PRIVATE WEB APP</span></div>
+          <div class="shortage-inner">
+            <div class="shortage-info">
+              <span class="project-category">SHIPPING // EMAIL AUTOMATION</span>
+              <h3>Shipment <span>Email Dashboard</span></h3>
+              <p>I built a dashboard where teams can flag shipment issues, email carriers, and notify customers. Each request keeps its status and email history together, so anyone handling a follow-up can see what’s already been sent.</p>
+              <div class="chip-list"><span>Google Sheets</span><span>Email Templates</span><span>Request Tracking</span></div>
+              <button class="project-more" type="button" data-project="shipmentEmails">VIEW CASE STUDY <span aria-hidden="true">&nearr;</span></button>
+              <p class="project-access-note">PUBLIC OVERVIEW ONLY / NO COMPANY DATA OR INTERNAL LINKS</p>
+            </div>
+            <div class="shortage-visual" aria-label="Example shipment email workflow">
+              <div class="shortage-visual-top"><span><b>&gt;_</b> shipment_email.flow</span><span>CONCEPT UI</span></div>
+              <div class="shortage-steps">
+                <div class="shortage-step"><span>01 / LOG</span><strong>Shipment issue</strong><small>Open a request</small></div>
+                <div class="shortage-step"><span>02 / EMAIL</span><strong>Notify</strong><small>Use a template</small></div>
+                <div class="shortage-step shortage-step-done"><span>03 / TRACK</span><strong>Follow up</strong><small>Check status</small></div>
+              </div>
+              <div class="shortage-visual-bottom"><span><i></i> EMAIL WORKFLOW</span><span>NO LIVE RECORDS SHOWN</span></div>
+            </div>
+          </div>
+        </article>`);
+}
+
 const reveals = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const revealObserver = new IntersectionObserver((entries) => {
