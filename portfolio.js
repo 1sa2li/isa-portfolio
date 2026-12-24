@@ -16,8 +16,10 @@ document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))
 $('#contact .wrap').append($('.socials').cloneNode(true))
 const projects=[
  ['BHO Delivery Management Portal','Delivery operations','truck','Follow a Shopify order from the picking shelf to the driver’s daily settlement.','Paper records made it hard to tell which orders belonged in a driver’s settlement.','I built separate views for shipping, drivers and accounts. Each handoff updates the order record. Only successful deliveries count toward that day’s total.','React · Shopify Flow · Role-based access','Picking lists · Driver assignment · Receipt approval'],
- ['Email & Shipment Management','Customer communication','mail','Turn a shipment issue into a trackable request, with the email and follow-up in one place.','Employees had to search separate email threads to find the latest update.','I linked order details to email templates and a shared request log so staff can check what was sent and close resolved cases.','Google Sheets · Email templates','Issue filters · Draft preview · Activity history'],
+ ['Email & Shipment Management','Customer communication','mail','Turn a shipment issue into a trackable request, with the email and follow-up in one place.','Employees had to search separate email threads to find the latest update.','I linked order details to email templates and a shared request log so staff can check what was sent and close resolved cases.','Email templates · Request tracking','Issue filters · Draft preview · Activity history'],
  ['POS & Invoice Management','Retail systems','cart','Build a basket, take payment and issue a numbered invoice in Bahraini dinars.','Re-entering prices and customer details for each invoice slowed down checkout.','I connected product search to an editable cart. The same sale record supplies the printable invoice and invoice history.','HTML · PDF · Shopify','Product search · Cash and card · Invoice history'],
+ ['Back-in-Stock Notifications','Shopify alerts','mail','Choose an unavailable size and see how a shopper gets a restock alert in English or Arabic.','Shoppers had to keep checking whether their preferred size was available.','I connected Shopify restock requests to WhatsApp and email. The alert matches the size and language the shopper selected.','Shopify · JavaScript · Interakt','Variant selection · Bilingual alerts · WhatsApp and email'],
+ ['Shortage Request App','Stock replenishment','box','Search for a product, choose a size and quantity, then follow the request through review and printing.','Staff had to piece together requests from several lists before preparing stock.','I built a searchable form that groups products and quantities into one request. The reviewer checks the items and prints a picking list.','Google Apps Script · PDF','Product search · Size and quantity · Review queue'],
  ['Excel & Inventory Management','Inventory reporting','grid','Find stock shortages, calculate how many units to order and review the updated stock report.','Checking sheets row by row made it easy to miss low stock.','I used thresholds and target quantities to show the replenishment needed for each item and summarize stock on hand.','Excel · Google Sheets','Stock alerts · Sorting · CSV export']
 ]
 const badge=t=>'<span class="badge">'+t+'</span>'
@@ -25,11 +27,13 @@ const line=(a,b)=>'<div class="spread line"><div>'+a+'</div><b>'+b+'</b></div>'
 function panel(i){
  const views=[
  '<div class="map"><img alt="Illustrative route from Seef to Bahrain Bay" src="route.svg?v=2"><span class="van">'+icon('truck')+'</span></div>'+line('<small>Order #D-1042</small><strong>Seef → Bahrain Bay</strong>',badge('In transit'))+'<div class="track"><div></div></div><div class="spread"><small>Estimated arrival</small><b>12 min</b></div>',
- line('Inbox / #S-302',badge('In review'))+'<h4>Delayed delivery</h4><small>To &nbsp; dispatch@example.test</small><p>Hello team, could you confirm the updated delivery date for shipment S-302 to Riffa?</p>'+line('Request logged','10:24 AM'),
+ line('Inbox / #S-302',badge('In review'))+'<h4>Delayed delivery</h4><small>To &nbsp; dispatch@example.test</small><p>Hello team, could you confirm the updated delivery date for shipment S-302 to Riffa?</p>'+line('Email sent','10:24 AM'),
  line('Sale #INV-014',badge('Paid'))+line('Canvas tote × 2','12.000')+line('Desk pad × 1','4.500')+'<hr>'+line('Total','BHD 16.500'),
+ line('Linen shirt · M',badge('Back in stock'))+'<h4>WhatsApp</h4><p>The linen shirt in size M is available again.</p>'+line('Language','English'),
+ line('Request #R-018',badge('In review'))+line('Linen shirt · M','6 units')+line('Cotton tee · L','4 units')+line('Total','10 units'),
  '<div class="chart">'+[35,62,45,87,66,96,74,53,82,98].map(n=>'<div style="height:'+n+'%"></div>').join('')+'</div>'+line('Product','Stock / Target')+line('Canvas tote',badge('4 / 20'))+line('Desk pad','18 / 18')
  ]
- return '<div class="panel p'+i+'"><div class="spread panelhead"><b>'+icon(projects[i][2])+['Delivery tracking','Shipment desk','Point of sale','Stock report'][i]+'</b><small>Demo</small></div>'+views[i]+'</div>'
+ return '<div class="panel p'+i+'"><div class="spread panelhead"><b>'+icon(projects[i][2])+['Delivery tracking','Shipment desk','Point of sale','Restock alert','Shortage request','Stock report'][i]+'</b><small>Sample</small></div>'+views[i]+'</div>'
 }
 const switcher=$('#theme')
 function theme(value){
@@ -44,7 +48,7 @@ theme(choice)
 switcher.onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark')
 $('#work').innerHTML=projects.map(([name,category,key,intro,problem,solution,tech,features],i)=>`
 <article class="split"><div><div class="eyebrow">0${i+1} &nbsp; / &nbsp; ${category}</div><h3>${name}</h3><p>${intro}</p>
-<small>${tech}</small><div class="row"><button class="primary" data-demo="${i}">${icon('play')}Interactive demo</button><button data-info="${i}">Project details</button></div></div>
+<small>${tech}</small><div class="row">${i<5?`<button class="primary" data-demo="${i}">${icon('play')}Interactive demo</button>`:''}<button data-info="${i}">Project details</button></div></div>
 <div class="scene">${panel(i)}</div></article>`).join('')
 const modal=$('dialog')
 $('#close').onclick=()=>modal.close()
@@ -52,7 +56,7 @@ let demoScript
 function demo(i){
  if(!demoScript)demoScript=new Promise(resolve=>{
  const s=document.createElement('script')
- s.onload=resolve;s.src='simulators.js';document.head.append(s)
+ s.onload=resolve;s.src='simulators.js?v=2';document.head.append(s)
  })
  demoScript.then(()=>window.runDemo(i))
 }
@@ -63,6 +67,7 @@ $('#work').onclick=e=>{
  const i=+b.dataset.info,p=projects[i]
  $('#heading').textContent=p[0]
  $('#stage').innerHTML=['The problem','What I built','Technology & tools','Key features'].map((label,j)=>'<b>'+label+'</b><p>'+p[4+j]+'</p>').join('')
+ if(i===5){$('#controls').innerHTML='';modal.showModal();$('#stage').scrollTop=0;return}
  $('#controls').innerHTML='<button class="primary">Interactive demo</button>'
  $('#controls button').onclick=()=>{modal.close();demo(i)}
  modal.showModal()

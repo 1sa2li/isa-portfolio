@@ -2,9 +2,10 @@
 const stage=$('#stage'),controls=$('#controls')
 const flows=[
  ['Order received|Check the items and payment method.','Prepare order|Pick both items and preview the slip.','Assign driver|Select an available agent.','Out for delivery|Follow the driver across Manama.','Confirm delivery|Choose the outcome and record any failure.','Financial settlement|Check the delivery date before submitting the transfer.'],
- ['Shipment issues|Search and select a flagged order.','Choose carrier|Route the request to a shipping team.','Issue type|Choose a template for this case.','Draft generated|Review the message created from the order.','Send preview|Simulate sending to the selected carrier.','Request history|Check the communication timeline.','Google Sheets|Record the case in the sample sheet.','Resolution|Close the request after a reply.'],
+ ['Shipment issues|Search and select a flagged order.','Choose carrier|Route the request to a shipping team.','Issue type|Choose a template for this case.','Draft generated|Review the message created from the order.','Send preview|Simulate sending to the selected carrier.','Request history|Check the communication timeline.','Resolution|Close the request after a reply.'],
  ['Product search|Search the sample catalog.','Shopping cart|Add products to the basket.','Edit basket|Adjust prices and quantities.','Customer details|Use fictional details only.','Payment|Select a payment method.','Confirm total|Review the amount and confirm payment.','Invoice|Generate a numbered receipt.','Invoice history|Preview, download or simulate emailing your invoice.'],
- ['Stock register|Compare stock against minimum levels.','Review shortages|Filter and sort the worksheet.','Replenishment|For low items, order the target minus stock on hand.','Receive inventory|Apply the recommended quantities.','Stock report|Inspect each product and export the updated sheet.']
+ ['Unavailable size|Select the variant you want to follow.','Notify me|Choose a channel and language. No real messages are sent.','Request received|The shopper is waiting for this size.','Stock replenished|The new stock matches the selected size.','Alert preview|See the message the shopper would receive.'],
+ ['Find a product|Search the catalog and select an item.','Request details|Choose the missing size and quantity.','Review your list|Add another item or continue to submit the request.','Review queue|Check the quantities before approving the list.','Prepare stock|Print the reviewed list or save it as a PDF.']
 ]
 const catalog=['Canvas tote','Desk pad','Notebook'], prices=[6000,4500,1750]
 const money=n=>'BHD '+(n/1000).toFixed(3)
@@ -20,9 +21,9 @@ let kind,step,data,history,playing,timer,done,started,map,frame,serial=14,invoic
 function reset(){
  step=0;history=[];done=started=playing=false
  data={picked:0,agent:agents[0],outcome:outcomes[0],reason:'No answer',date:days[0],phase:0,progress:0,
- query:'',filter:'All',order:orders[0],carrier:carriers[0],issue:types[0],sent:false,logged:false,closed:false,
+ query:'',filter:'All',order:orders[0],carrier:carriers[0],issue:types[0],sent:false,closed:false,
  search:'',qty:[0,0,0],price:[...prices],customer:'Demo shopper',email:'shopper@example.test',method:'Cash',
- stock:[4,18,3,12],sort:'Item',scope:'All',report:'All'}
+ size:'M',channel:'WhatsApp',language:'English',term:'',product:'Linen shirt',units:6,list:[]}
 }
 const total=()=>data.qty.reduce((v,n,i)=>v+n*data.price[i],0)
 function eligible(){
@@ -61,7 +62,7 @@ async function route(token){
  let last=performance.now()
  function tick(now){
  if(token!==generation)return
- if(playing)data.progress=Math.min(1,data.progress+(now-last)/5500)
+ if(playing)data.progress=Math.min(1,data.progress+(now-last)/9500)
  last=now
  const t=data.progress*6,i=Math.min(5,Math.floor(t)),[x,y]=path[i].map((a,j)=>a+(path[i+1][j]-a)*(t-i))
  van.setLatLng([266-y,x])
@@ -78,9 +79,8 @@ function mail(){
  if(step===2)return line(d.order,d.carrier)+choices('issue',types)
  const msg=['confirm the revised delivery date','confirm the address correction process','trace the parcel and share its last scan'][types.indexOf(d.issue)]
  if(step<5)return '<small>To · '+d.carrier+' &lt;dispatch@example.test&gt;</small><h4>'+d.issue+' / '+d.order+'</h4><p>Hello '+d.carrier+' team,</p><p>Could you please '+msg+' for shipment '+d.order+'?</p><p>Thank you,<br>Shipping desk</p>'+(step===4?d.sent?badge('Sent in demo'):btn('send','Simulate send',true):'')
- return line(d.order,badge(d.closed?'Resolved':'Awaiting reply'))+line('10:22 · Case opened',d.issue)+line('10:24 · Email sent',d.carrier)+
- (d.logged?line('10:25 · Google Sheets','✓ Row added')+line(d.order,d.closed?'Closed':'Open'):step===6?btn('log','Add to sample sheet',true):'')+
- (step===7?line('11:00 · Carrier replied','Issue resolved')+(d.closed?badge('Request closed'):btn('resolve','Close request',true)):'')
+ return line(d.order,badge(d.closed?'Resolved':step===6?'Reply received':'Awaiting reply'))+line('10:22 · Case opened',d.issue)+line('10:24 · Email sent',d.carrier)+
+ (step===6?line('11:00 · Carrier replied','Issue resolved')+(d.closed?badge('Request closed'):btn('resolve','Close request',true)):'')
 }
 function matches(){
  if(kind===1)return orders.map((x,i)=>x.toLowerCase().includes(data.query.toLowerCase())&&['All',types[i]].includes(data.filter)?line(types[i],btn('order'+i,x,x===data.order)):'').join('')||'No matches. Clear the search or filter.'
@@ -102,16 +102,28 @@ function pos(){
  if(step===6&&!d.id)return basket()+btn('generate','Generate invoice',true)
  return receipt()+'<div class="row">'+btn('save','Download invoice')+btn('print','Print / PDF')+btn('email',d.emailed?'Sent in demo':'Simulate email')+'</div><h4>Invoice history</h4>'+invoices.map(x=>line('INV-'+x.id,money(x.value))).join('')
 }
-const items=[...catalog,'Pen set'],minimum=[10,6,6,10],targets=[20,18,12,20]
-const need=i=>data.stock[i]<=minimum[i]?targets[i]-data.stock[i]:0
-function inventory(){
+const garments=['Linen shirt','Cotton tee','Denim jacket']
+const sizes=['S','M','L','XL']
+function notify(){
+ const d=data,item='Linen shirt · '+d.size
+ if(step===0)return line('Linen shirt',badge('Sold out'))+choices('size',sizes)
+ if(step===1)return line(item,'Notify me')+options('channel','Send via',['WhatsApp','Email'],d.channel)+options('language','Language',['English','العربية'],d.language)+line('Sample recipient',d.channel==='Email'?'shopper@example.test':'•••• 1042')
+ if(step===2)return line(item,badge('Waiting for stock'))+line(d.channel,d.language)+line('Available','0 units')
+ if(step===3)return line(item,badge('In stock'))+line('Shopify inventory','0 → 12 units')+line('Matching request',d.channel+' · '+d.language)
+ const ar=d.language==='العربية'
+ return line(d.channel,badge('Sent in demo'))+'<p dir="'+(ar?'rtl':'ltr')+'" lang="'+(ar?'ar':'en')+'">'+(ar?'قميص الكتان بمقاس <bdi>'+d.size+'</bdi> متوفر من جديد.':'The linen shirt in size '+d.size+' is available again.')+'</p>'+line(item,'12 available')
+}
+function shortageResults(){
+ return garments.map((x,i)=>x.toLowerCase().includes(data.term.trim().toLowerCase())?line(x,btn('product'+i,data.product===x?'Selected':'Select',data.product===x)):'').join('')||'No matches. Try “shirt”.'
+}
+function shortage(){
  const d=data
- if(step===4)return options('report','Product',['All',...items],d.report)+items.map((x,i)=>d.report==='All'||d.report===x?line(x,d.stock[i]+' units')+'<div class="track"><div style="width:'+d.stock[i]*5+'%"></div></div>':'').join('')+line('All units',d.stock.reduce((a,b)=>a+b,0))+btn('csv','Export CSV',true)
- let rows=items.map((_,i)=>i).filter(i=>d.scope==='All'||need(i))
- rows.sort((a,b)=>d.sort==='Item'?items[a].localeCompare(items[b]):d.stock[a]-d.stock[b])
- return (step===1?options('scope','Filter',['All','Low stock'],d.scope)+options('sort','Sort by',['Item','Stock ascending'],d.sort):'')+
- line('Item','On hand / Min / Target')+rows.map(i=>'<div class="'+(need(i)?'low':'')+'">'+line(items[i]+(step>=2&&need(i)?' · Add '+need(i):''),[d.stock[i],minimum[i],targets[i]].join(' / '))+'</div>').join('')+
- (step>=2?line('Units required',items.reduce((n,_,i)=>n+need(i),0)):'')+(step===3?d.received?badge('Inventory updated'):btn('receive','Receive stock',true):'')
+ if(step===0)return field('term','Search products',d.term)+'<div id="results">'+shortageResults()+'</div>'
+ if(step===1)return line(d.product,'Choose a size')+choices('size',sizes)+field('units','Units requested',d.units,'number','min="1" max="999" step="1"')
+ const lines=d.list.map(x=>line(x.product+' · '+x.size,x.units+' units')).join('')+line('Total units',d.list.reduce((n,x)=>n+x.units,0))
+ if(step===2)return line('R-018',badge('Draft'))+lines+btn('another','Add another item')
+ if(step===3)return line('Review queue · R-018',badge('Pending review'))+lines
+ return line('Picking list · R-018',badge('Reviewed'))+lines+btn('print','Print / Save PDF',true)
 }
 function cleanup(){
  clearTimeout(timer);cancelAnimationFrame(frame);generation++
@@ -128,13 +140,13 @@ function render(){
  $('#heading').textContent=projects[kind][0]
  stage.innerHTML='<div class="spread"><small>Demo · Fictional data</small><b aria-live="polite">'+(done?'✓ Simulation complete':(step+1)+' / '+flow.length)+'</b></div>'+
  '<div class="track"><div style="width:'+(step+1)/flow.length*100+'%"></div></div><h4>'+title+'</h4>'+help+
- '<div class="paper">'+[delivery,mail,pos,inventory][kind]()+'</div>'
+ '<div class="paper">'+[delivery,mail,pos,notify,shortage][kind]()+'</div>'
  if(kind===0&&step===3)route(generation)
  controlBar()
  if(playing){
- const target=$('.paper .primary')||$('#controls [data-do=next]')
+ const target=$('#stage .paper .primary')||$('#controls [data-do=next]')
  if(target)target.classList.add('cue')
- timer=setTimeout(()=>advance(false),kind===0&&step===3?6200:3000)
+ timer=setTimeout(()=>advance(false),kind===0&&step===3?10500:6000)
  }
 }
 function action(key){
@@ -142,7 +154,6 @@ function action(key){
  if(key==='pick')d.picked++
  if(key==='phase')d.phase++
  if(key==='send')d.sent=true
- if(key==='log')d.logged=true
  if(key==='resolve')d.closed=true
  if(key.startsWith('add'))d.qty[+key.slice(3)]++
  if(key==='pay')d.paid=true
@@ -151,8 +162,7 @@ function action(key){
  invoices.unshift({id:d.id,value:total()})
  }
  if(key==='email')d.emailed=true
- if(key==='receive'){d.stock=d.stock.map((x,i)=>x+need(i));d.received=true}
- for(const [name,list] of Object.entries({order:orders,agent:agents,outcome:outcomes,carrier:carriers,issue:types,method:methods})){
+ for(const [name,list] of Object.entries({order:orders,agent:agents,outcome:outcomes,carrier:carriers,issue:types,method:methods,product:garments,size:sizes})){
  if(key.startsWith(name)){
  let i=+key.slice(name.length);d[name]=list[i]
  if(name==='order')d.issue=types[i]
@@ -173,8 +183,8 @@ function advance(manual){
  if(!first){playing=false;controlBar();return}
  action(first.dataset.do)
  }
- if(step===4&&!d.sent||step===6&&!d.logged||step===7&&!d.closed){
- action(({4:'send',6:'log',7:'resolve'})[step]);if(!manual||step===7){render();return}
+ if(step===4&&!d.sent||step===6&&!d.closed){
+ action(({4:'send',6:'resolve'})[step]);if(!manual||step===6){render();return}
  }}
  if(kind===2){
  if(step===0&&!manual&&!d.search){d.search='tote';render();return}
@@ -188,15 +198,24 @@ function advance(manual){
  if(step===5&&!d.paid||step===6&&!d.id||step===7&&!d.emailed&&!manual){
  action(({5:'pay',6:'generate',7:'email'})[step]);if(!manual){render();return}
  }}
- if(kind===3){
- if(step===1&&!manual&&d.scope==='All'){d.scope='Low stock';d.sort='Stock ascending';render();return}
- if(step===3&&!d.received){action('receive');if(!manual){render();return}}
+ if(kind===4){
+ if(step===0&&!$('#results .primary')){
+ const first=$('#results button')
+ if(!first){playing=false;controlBar();return}
+ action(first.dataset.do)
+ }
+ if(step===1){
+ history.push(structuredClone(d))
+ const same=d.list.find(x=>x.product===d.product&&x.size===d.size)
+ if(same)same.units+=d.units
+ else d.list.push({product:d.product,size:d.size,units:d.units})
+ step++;stage.scrollTop=0;render();return
+ }
  }
  if(step===flows[kind].length-1){done=true;playing=false}
  else{
  history.push(structuredClone(d))
  step++;stage.scrollTop=0
- if(kind===3&&step===2)d.scope='All'
  }
  render()
 }
@@ -224,9 +243,10 @@ function click(e){
  if(done)done=false
  else{data=history.pop();step--;if(!kind&&step===3)data.progress=0}
  }else if(key==='print'){window.print();return}
- else if(key==='csv')return save('inventory.csv','Product,Stock,Minimum,Target,Required\n'+items.map((x,i)=>[x,data.stock[i],minimum[i],targets[i],need(i)].join(',')).join('\n'),'text/csv')
  else if(key==='save')return save('INV-'+data.id+'.html','<!doctype html><meta charset="utf-8"><title>Demo invoice</title><style>body{max-width:620px;margin:60px auto;font:18px Arial}.spread{display:flex;justify-content:space-between;padding:16px;border-bottom:1px solid #ddd}h4{font-size:32px}</style>Sample sale · Demo only'+receipt(),'text/html')
- else action(key)
+ else if(key==='another'){
+ step=0;history=[];data.term='';data.product=garments.find(x=>!data.list.some(y=>y.product===x))||garments[0];data.units=1;stage.scrollTop=0
+ }else action(key)
  }
  render()
  controls.querySelector('[data-do="'+key+'"]')?.focus({preventScroll:true})
@@ -241,17 +261,19 @@ stage.oninput=e=>{
  data[qty?'qty':'price'][i]=Math.max(1,Math.min(qty?999:9999000,Math.round(+v*(qty?1:1000))))
  $('#amount').textContent=money(total())
  }else{
- data[k]=v
+ data[k]=k==='units'?Math.min(999,Math.max(1,Math.round(+v))):v
  if(k==='date'){data.phase=0;done=false}
  if(el.tagName==='SELECT'){render();stage.querySelector('[data-field="'+k+'"]').focus({preventScroll:true})}
- else if($('#results'))$('#results').innerHTML=matches()
+ else if($('#results'))$('#results').innerHTML=kind===4?shortageResults():matches()
  }
 }
 stage.onchange=e=>{
  const k=e.target.dataset.field
+ if(k==='units')e.target.value=data.units
  if(k&&/^[qp]\d$/.test(k))e.target.value=k[0]==='q'?data.qty[k[1]]:(data.price[k[1]]/1000).toFixed(3)
 }
 window.runDemo=i=>{
+ if(!flows[i])return
  kind=i;reset()
  stage.onclick=controls.onclick=click
  modal.onclose=()=>{if(modal.open)return;cleanup();stage.onclick=controls.onclick=null;modal.onclose=null}

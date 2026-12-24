@@ -4,10 +4,10 @@
 <title>Isa Ali | Web Development &amp; E-Commerce Operations</title>
 <meta name="description" content="Explore Isa Ali’s web applications for delivery, retail, inventory and shipping through interactive demos. Based in Bahrain.">
 <meta property="og:title" content="Isa Ali | Web Development &amp; E-Commerce Operations">
-<meta property="og:description" content="Try four interactive projects built around day-to-day retail and logistics work.">
+<meta property="og:description" content="Try five interactive projects built around day-to-day retail and logistics work.">
 <meta property="og:type" content="website"><meta property="og:image" content="https://1sa2li.github.io/isa-portfolio/preview.jpg">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="portfolio.css">
-<script defer src="portfolio.js"></script></head>
+<script defer src="portfolio.js?v=2"></script></head>
 <body><a href="#projects" class="skip">Skip to projects</a>
 <header><div class="wrap spread">
 <a class="brand" href="#home"><img width="35" height="35" src="mark.svg" alt="">Isa Ali</a>
@@ -16,13 +16,13 @@
 <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i data-i="menu"></i></button>
 </div></header>
 <main>
-<svg width="0" height="0" style="position:absolute;width:0;height:0"><defs><filter id="night" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0275 0.1922 0.4431 0.4745 0.5412 0.7882 0.9412"/><feFuncG type="table" tableValues="0.0588 0.2667 0.5216 0.6 0.6667 0.8627 0.9804"/><feFuncB type="table" tableValues="0.0941 0.3294 0.5882 0.6784 0.7412 0.9098 1.0"/></feComponentTransfer></filter><filter id="day" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0706 0.251 0.5137 0.7294 0.8 0.8863 1.0"/><feFuncG type="table" tableValues="0.1373 0.3216 0.5843 0.8196 0.8863 0.9333 1.0"/><feFuncB type="table" tableValues="0.2039 0.3961 0.6471 0.8706 0.9294 0.9647 1.0"/></feComponentTransfer></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute;width:0;height:0"><defs><filter id="night" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.36"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0275 0.254 0.475 0.4745 0.5412 0.7882 0.9412"/><feFuncG type="table" tableValues="0.0588 0.314 0.541 0.6 0.6667 0.8627 0.9804"/><feFuncB type="table" tableValues="0.0941 0.361 0.6 0.6784 0.7412 0.9098 1.0"/></feComponentTransfer></filter><filter id="day" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0.36"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.0706 0.323 0.55 0.7294 0.8 0.8863 1.0"/><feFuncG type="table" tableValues="0.1373 0.37 0.61 0.8196 0.8863 0.9333 1.0"/><feFuncB type="table" tableValues="0.2039 0.427 0.66 0.8706 0.9294 0.9647 1.0"/></feComponentTransfer></filter></defs></svg>
 <section id="home" class="wrap">
 <div class="portrait"><img src="portrait0.webp" alt="Isa Ali" fetchpriority="high"></div>
-<div class="copy"><div class="location"><i data-i="pin"></i>Bahrain &nbsp; / &nbsp; 2026</div>
+<div class="copy"><div class="location"><i data-i="pin"></i>Bahrain</div>
 <h1><span>Isa Ali</span>Portfolio</h1>
 <h2>Web Development &amp; E-Commerce Operations</h2>
-<div class="row"><a class="btn primary" href="#projects">Explore my work <i data-i="arrow"></i></a><a class="btn" href="resume.pdf" download><i data-i="download"></i>Download CV</a></div>
+<div class="row"><a class="btn primary" href="#projects">Explore my work <i data-i="arrow"></i></a><a class="btn" href="resume.pdf?v=isa2" download="Isa Ali CV.pdf"><i data-i="download"></i>Download CV</a></div>
 <div class="row socials"><a href="https://www.linkedin.com/in/isa-ali-a72969291"><i data-i="in"></i>LinkedIn</a><a href="https://github.com/1sa2li"><i data-i="git"></i>GitHub</a></div></div>
 </section>
 <section id="projects"><div class="wrap">
@@ -31,9 +31,7 @@
 <h3>More work</h3>
 <details><summary>Inventory Verification Tool</summary>Built a web app and Chrome extension to compare receiving lists with inventory reports, flag quantity differences and review uncertain matches before printing. Built with JavaScript and Cloudflare Pages.</details>
 <details><summary>Perfume Card Agent</summary>Connected categorized branch lists to Canva through OAuth and the Canva API. Staff can review name matches before generating print files. Built with JavaScript, Cloudflare Pages and D1.</details>
-<details><summary>Shortage Request App</summary>Replaced scattered sheets with a searchable request form for product sizes and quantities, a review queue and PDF output using Google Apps Script and Sheets.</details>
 <details><summary>Shopify Regional Operations</summary>Managed regional pricing, product information and Arabic and English storefront content in Shopify.</details>
-<details><summary>Back-in-Stock Notifications</summary>Connected bilingual Shopify requests to WhatsApp and email alerts using JavaScript and Interakt.</details>
 </div></section>
 <section id="about" class="wrap split"><div><div class="eyebrow">02 &nbsp; / &nbsp; About me</div><h2>From operations to code<span>.</span></h2>
 <p>I’m a programming student at Bahrain Polytechnic. Working with Shopify orders and stock records taught me where time gets lost between teams. When I build a tool, I start by watching how people do the task and asking what they need at the next step.</p></div>
@@ -45,7 +43,7 @@
 <section id="skills" class="wrap"><h2>Skills<span>.</span></h2><div id="tools"></div></section>
 <section id="contact"><div class="wrap"><div class="eyebrow">Contact · Bahrain</div><h2>Get in touch<span>.</span></h2>
 <a href="mailto:isahussain2040@gmail.com">isahussain2040@gmail.com ↗</a>
-<div class="row"><a href="tel:+97337117493">+973 3711 7493</a><a href="https://wa.me/97337117493">WhatsApp</a><a href="resume.pdf" download>Download CV</a></div></div></section>
+<div class="row"><a href="tel:+97337117493">+973 3711 7493</a><a href="https://wa.me/97337117493">WhatsApp</a><a href="resume.pdf?v=isa2" download="Isa Ali CV.pdf">Download CV</a></div></div></section>
 </main>
 <dialog aria-labelledby="heading"><div class="spread bar"><b id="heading"></b><button aria-label="Close" id="close">×</button></div><div id="stage"></div><div id="controls" class="row"></div></dialog>
 </body></html>
