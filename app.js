@@ -104,6 +104,16 @@ const projectDetails = {
       'Kept source designs unchanged and excluded private company records, links, and credentials from this public case study.'
     ]
   },
+  shipmentEmails: {
+    title: 'Shipment Email Dashboard',
+    description: 'When a shipment runs late, the team needs to ask the carrier for an update and keep the customer informed. I brought both conversations into one dashboard so staff can follow the issue from the first email to resolution.',
+    focus: [
+      'Staff can open a request for a shipment issue and track its status.',
+      'Automated email templates save time when contacting carriers or sending customer updates.',
+      'Each request keeps a record of past emails so staff can check the last update before following up.',
+      'Google Sheets integration reduces manual data entry when tracking requests.'
+    ]
+  },
   inventoryVerification: {
     title: 'Inventory Verification Tool — Web App & Browser Extension',
     description: 'A browser-based reconciliation workflow that compares submitted item lists with data a user can already access in an authorized reporting interface. This is a conceptual public case study; no company records, live system links, or private source code are shared.',
