@@ -55,14 +55,18 @@ async function route(token){
  if(token!==generation||!modal.open)return
  map=L.map('geo',{crs:L.CRS.Simple,attributionControl:false,zoomSnap:0.1,scrollWheelZoom:false,minZoom:-2,maxZoom:2})
  const bounds=[[0,0],[266,600]]
- L.imageOverlay('tracking.svg',bounds).addTo(map)
+ const tile=()=>document.documentElement.dataset.theme==='light'?'tracking-light.svg':'tracking.svg'
+ const terrain=L.imageOverlay(tile(),bounds).addTo(map)
+ const skin=new MutationObserver(()=>terrain.setUrl(tile()))
+ skin.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
+ map.once('unload',()=>skin.disconnect())
  map.fitBounds(bounds,{animate:false});map.setMaxBounds(map.getBounds().pad(.25))
  const van=L.marker([0,0],{icon:L.divIcon({className:'vehicle',iconSize:[0,0],html:'<span class="van">'+icon('truck')+'</span>'})}).addTo(map)
  const path=[[103,194],[229,155],[238,144],[243,130],[252,130],[293,143],[367,143],[378,137],[394,110],[404,103],[467,78]]
 
  const distances=[0]
  path.slice(1).forEach(([x,y],i)=>distances.push(distances[i]+Math.hypot(x-path[i][0],y-path[i][1])))
- const routeLine=L.polyline(path.map(([x,y])=>[266-y,x]),{color:'#ffc438',weight:5}).addTo(map)
+ const routeLine=L.polyline(path.map(([x,y])=>[266-y,x]),{color:'var(--blue)',weight:5}).addTo(map)
  const observer=new ResizeObserver(()=>{if(token===generation&&map){map.invalidateSize();map.fitBounds(bounds,{animate:false})}})
  observer.observe($('#geo'))
  map.once('unload',()=>observer.disconnect())
@@ -200,10 +204,10 @@ const control=(key,label,glyph)=>'<button data-do="'+key+'" aria-label="'+label+
 function build(){
  modal.classList.add('studio')
  bar=modal.querySelector('.bar')
- $('#heading').innerHTML=icon(projects[kind][2])+projects[kind][0]
- stage.innerHTML='<div class="signals"><b id="status"></b><div id="toast" role="status"></div></div><div class="viewport"><div class="paper"></div></div>'
+ $('#heading').innerHTML=icon(projects[kind][2])+'<span><small>Interactive Demo</small>'+projects[kind][0]+'</span>'
+ stage.innerHTML='<aside class="signals"><div class="caption" aria-live="polite"></div><div class="meter" role="progressbar" aria-label="Simulation progress"><div>'+flows[kind].map(()=>'<i><em></em></i>').join('')+'</div></div><div id="status"></div><ol class="stepList">'+flows[kind].map((v,i)=>'<li><i>'+(i+1)+'</i>'+v.split('|')[0]+'</li>').join('')+'</ol></aside><div class="updates"><div id="toast" role="status"></div></div><div class="viewport"><div class="paper"></div></div>'
  stage.insertAdjacentHTML('afterend','<div id="pointer">'+icon('cursor')+'</div>')
- controls.innerHTML='<div class="meter" role="progressbar" aria-label="Simulation progress"><div></div></div><div class="caption" aria-live="polite"></div><div class="deck">'+control('back','Previous step','prev')+control('play','Start simulation','play')+control('next','Next step','next')+control('reset','Replay','reset')+'<select aria-label="Playback speed" id="speed">'+[.75,1,1.25,1.5,2].map(x=>'<option value="'+x+'" '+(speed===x?'selected':'')+'>'+x+'×</option>').join('')+'</select>'+control('sound','Sound','audio')+'<input type="range" aria-label="Volume" id="volume" min="0" max="1" step=".01" value="'+volume+'">'+control('full','Fullscreen','expand')+'</div>'
+ controls.innerHTML='<div class="deck">'+control('back','Previous step','prev')+control('play','Start simulation','play')+control('next','Next step','next')+control('reset','Replay','reset')+'<select aria-label="Playback speed" id="speed">'+[.75,1,1.25,1.5,2].map(x=>'<option value="'+x+'" '+(speed===x?'selected':'')+'>'+x+'×</option>').join('')+'</select>'+control('sound','Sound','audio')+'<input type="range" aria-label="Volume" id="volume" min="0" max="1" step=".01" value="'+volume+'">'+control('full','Fullscreen','expand')+'</div>'
  box=stage.querySelector('.paper');toast=$('#toast');status=$('#status');pointer=$('#pointer');caption=$('.caption');progress=$('.meter div')
  $('#speed').onchange=e=>{speed=+e.target.value;previous=performance.now();for(const a of modal.getAnimations({subtree:true}))a.playbackRate=speed;fx('select')}
  $('#volume').oninput=e=>{volume=+e.target.value;muted=!volume;settings()}
@@ -219,9 +223,13 @@ function settings(){
 }
 function sync(){
  const [title,desc]=flows[kind][step].split('|')
- status.innerHTML='<i></i>'+(done?'Completed':title)
+ status.innerHTML='<h3>'+(done?'Completed':title)+'</h3><p>'+(done?'All steps completed successfully.':desc)+'</p>'
+ stage.querySelectorAll('.stepList li').forEach((el,i)=>{
+ el.className=done||i<step?'past':i===step?'current':''
+ el.firstChild.innerHTML=done||i<step?icon('ok'):String(i+1)
+ })
  const state=done?'Simulation completed':playing?'Simulation running…':started?'Paused':'Ready to play'
- caption.innerHTML='<div><b>'+state+'</b><small>Step '+(step+1)+' of '+flows[kind].length+'</small></div><span>'+(done?'All steps completed successfully.':desc)+'</span>'
+ caption.innerHTML='<strong>Step '+String(step+1).padStart(2,'0')+' / '+String(flows[kind].length).padStart(2,'0')+'</strong><small>'+(done?'Completed':playing?'Playing':started?'Paused':'Ready')+'</small><span class="sr">'+state+'</span>'
  const play=controls.querySelector('[data-do=play]')
  play.title=done?'Replay':playing?'Pause':started?'Resume':'Start simulation'
  play.setAttribute('aria-label',play.title)
@@ -237,10 +245,39 @@ function animate(el,frames,ms=320){
  return a
 }
 function note(title,body,sound='bubble',symbol='ok'){
+ toast.dataset.intent=sound==='fail'?'error':symbol==='ok'?'success':'info'
  toast.innerHTML=icon(symbol)+'<div><b>'+title+'</b><small>'+body+'</small></div>'
  toastTime=2100;toast.hidden=false
- animate(toast,[{opacity:0,transform:touch()?'translateY(-14px)':'translateX(32px)'},{opacity:1,transform:'none'}])
+ animate(toast,[{opacity:0,transform:touch()?'translateY(6px)':'translateY(10px)'},{opacity:1,transform:'none'}])
  fx(sound)
+}
+// Application-specific chrome stays outside the controls targeted by playback.
+function brandScene(){
+ const headers=[
+ ['Dispatch','D-1042'],['Shipment desk',data.order.split(' · ')[0]],
+ ['Checkout','BHD'],['Stock alerts','Linen shirt'],['Replenishment','R-018']
+ ]
+ const [app,ref]=headers[kind]
+ const glyph=['truck','mail','cart','grid','box'][kind]
+ let strip='<div class="appName"><b>'+icon(glyph)+app+'</b><span>'+ref+'</span></div>'
+ if(kind===1){
+ const label=['Inbox','Forward to','Category','New message','Outbox','Updates','Activity'][step]
+ strip='<div class="appName"><b>'+icon('mail')+label+'</b><span>'+ref+'</span></div>'
+ }
+ if(kind===2&&step>=6&&data.id)strip='<div class="receiptTop">Point of sale <span>Paid</span></div>'
+ if(kind===3&&step!==4){
+ strip='<div class="productTitle"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="currentColor" fill-opacity=".12" d="M21 8 6 16l6 14 7-3v29h26V27l7 3 6-14L43 8 32 12Z"/><path d="M21 8 6 16l6 14 7-3v29h26V27l7 3 6-14L43 8 32 12ZM21 8l5 12 6-8 6 8 5-12M32 12v43M37 25h6v7h-6Z"/></svg><div><small>Product alerts</small><b>Linen shirt</b></div></div>'
+ }
+ if(kind===4)strip='<div class="appName"><b>'+icon('box')+'Stockroom</b><span class="sku">'+ref+'</span></div>'
+ if(!(kind===1&&step===5||kind===3&&step===4))box.insertAdjacentHTML('afterbegin',strip)
+ if(kind===3&&step<4){
+ const item=box.querySelector('.line>div')
+ if(item)item.textContent=step?'Size '+data.size:'Select size'
+ }
+ for(const el of box.querySelectorAll('.badge')){
+ const text=el.textContent
+ el.dataset.state=/Failed|Excluded/.test(text)?'error':/Sold out|Waiting|Pending|Draft|Syncing/.test(text)?'warning':/approved|Delivered|Sent|Paid|In stock|available|Resolved|confirmed|Reviewed|Synced|Assigned/i.test(text)?'success':'info'
+ }
 }
 function draw(fresh=false){
  const old=box.parentElement.scrollTop
@@ -248,8 +285,9 @@ function draw(fresh=false){
  box.className='paper project'+kind+' scene'+step
  if(kind===1&&step===4&&data.sent)box.innerHTML='<div class="confirmed">'+icon('mail')+'<h4>Message sent</h4>'+data.carrier+' · '+data.order+'</div>'
  if(kind===0&&step===5&&data.phase===3)box.innerHTML='<div class="confirmed">'+icon('ok')+'<h4>Settlement approved</h4>'+money(eligible().reduce((n,x)=>n+x[3],0))+' · '+data.date+'</div>'
+ brandScene()
  box.parentElement.scrollTop=fresh?0:old
- if(fresh)animate(box,[{opacity:0,transform:'translateY(12px) scale(.985)'},{opacity:1,transform:'none'}])
+ if(fresh)animate(box,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}])
 }
 function perform(key){
  const d=data
@@ -433,7 +471,12 @@ function clearScene(){
 }
 function meter(){
  const list=durations[kind],ratio=done?1:(list.slice(0,step).reduce((a,b)=>a+b,0)+clock)/list.reduce((a,b)=>a+b)
- progress.style.transform='scaleX('+ratio+')'
+ for(let i=0;i<progress.children.length;i++){
+ const segment=progress.children[i]
+ const fill=done||i<step?1:i===step?clamp(clock/span()):0
+ segment.firstChild.style.transform='scaleX('+fill+')'
+ segment.classList.toggle('live',!done&&i===step)
+ }
  progress.parentElement.setAttribute('aria-valuenow',Math.round(ratio*100))
 }
 function enter(){
