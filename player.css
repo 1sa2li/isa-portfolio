@@ -1,0 +1,126 @@
+.studio{--base:#101d2b;--ink:#f5f9ff;--gray:#a9bdce;--edge:#304353;--card:#172634;--accent:#ffc339;--blue:var(--accent);--action:#ffc339;color:var(--ink);background:#0c141e;width:min(1150px,95vw);height:min(760px,94dvh);max-width:none;max-height:100dvh;overflow:hidden;border:1px solid #314555;border-radius:26px;box-shadow:0 25px 85px #02060bb0;color-scheme:dark}
+.studio::backdrop{background:#030a13c9;backdrop-filter:blur(7px)}
+.studio .bar{background:none;padding:10px 22px;font-size:14px;color:#b7cad9}
+#heading{display:flex;align-items:center;gap:10px}
+.studio #heading svg{color:var(--accent)}
+.studio #close,.studio .deck button{width:44px;height:44px;padding:0;border-radius:12px}
+.studio button,.studio input,.studio select{border-radius:10px;background:#203344;border:1px solid #3a5164;color:var(--ink);min-height:44px;transition:background .16s;max-width:100%}
+.studio button:hover,.studio button:focus-visible{background:#324c5f;color:white}
+.studio button:active{transform:scale(.96)}
+.studio .primary,.studio .deck [data-do=play]{background:var(--accent);border-color:transparent;color:#10202e}
+.studio .primary:hover,.studio .deck [data-do=play]:hover{background:#ffda79;color:#152431}
+.studio #stage{min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0 22px;position:relative}
+.signals{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:12px}
+#status,#toast,.message b,.driver{display:flex;align-items:center;gap:10px}
+#status{background:#060c12;border:1px solid #1e303f;border-radius:40px;padding:10px 16px;font-size:14px}
+#status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #ffc3391c}
+.finished #status i{background:#4fe1a2}
+#toast{font-size:13px;background:#060d16;border:1px solid #2d404f;box-shadow:0 8px 18px #03081336;border-radius:15px;padding:9px 16px;line-height:1.45;max-width:50%}
+#toast[hidden]{display:none}
+#toast small,.studio .lowqty{display:block;font-size:12px}
+#toast svg,.confirmed svg{color:#54deb0;width:34px;height:34px;background:#18342f;border-radius:50%;padding:7px}
+.viewport{min-height:0;flex:1;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;padding:12px 8px 22px;scrollbar-width:thin;scrollbar-color:#39536a transparent}
+.studio #stage .paper{flex:none;margin:auto;width:min(100%,510px);padding:22px 26px;border-radius:20px;box-shadow:0 16px 38px #01070f47;background:var(--card);border-color:#304251;font-size:15px;animation:none}
+.studio h4{font-size:21px;line-height:1.3;margin:10px 0}
+.studio .line{padding:10px 0;gap:9px}
+.studio .line b{font-variant-numeric:tabular-nums}
+.studio .line>.row{flex:1;min-width:min(100%,220px)}
+.studio .line label{flex:1;min-width:84px}
+.studio .paper p{margin:10px 0 15px;line-height:1.55}
+.studio .paper label{color:#bcd0df;font-size:13px}
+.studio .paper input,.studio .paper select{width:100%;min-width:0;background:#0d1925;font-size:16px}
+.studio .paper .row{margin:7px 0}
+.studio .paper .row button{flex:auto}
+.studio .badge{color:#87e7c7;background:#173c37}
+.studio .lowqty{color:#ffc86a}
+.studio .editing{outline:2px solid var(--accent);outline-offset:2px}
+.studio #draft.editing{outline:none}
+.editing:not(input):not(select):after{content:'▏';color:var(--accent)}
+.studio #stage .project0.scene3{width:100%;padding:0 0 8px;overflow:hidden}
+.studio .scene3 #geo{height:clamp(184px,calc(100dvh - 390px),345px);background:#142634}
+.studio .scene3 #geo img.leaflet-image-layer{filter:none}
+.studio #geo .van{background:var(--accent);color:#0c141e;border-color:#fff5ce;box-shadow:0 0 0 9px #ffbe0b40}
+.studio .project0.scene3 .line,.studio .project0.scene3>small{margin:0 16px}
+.studio .project1.scene3,.studio .project1.scene4{border-top:3px solid var(--accent)}
+.studio #stage .project3.scene4,.studio #stage .project1.scene5{background:transparent;border:0;box-shadow:none;max-width:370px;padding:0 6px}
+.phone{background:#171b22;border:3px solid #3b4149;padding:14px 14px 22px;border-radius:36px;box-shadow:0 15px 30px #0004}
+.phone:before{content:'';display:block;margin:0 auto 18px;background:#3d434a;border-radius:10px;width:72px;height:7px}
+.phone small{display:block;text-align:center;font-size:12px}
+.message{margin:18px 0 12px;background:#2a3039;border-radius:20px 20px 20px 5px;padding:16px}
+.message b{color:#a5d7fa;margin-bottom:9px}
+.studio .message p{color:white;margin:0}
+.confirmed,.quantity{text-align:center;padding:25px 0}
+.confirmed svg{height:54px;width:54px;padding:13px}
+.quantity strong{font-size:64px;color:var(--accent);line-height:1.2}
+.studio #controls{padding:22px 26px;position:relative;background:#132f43;display:flex;justify-content:space-between;gap:14px;flex-wrap:nowrap}
+.meter{position:absolute;top:0;left:0;width:100%;height:4px;background:#294458}
+.meter div{height:100%;background:var(--accent);transform-origin:left}
+.caption{flex:1;font-size:14px;line-height:1.5}
+.caption>div,.deck{display:flex;align-items:center;gap:10px}
+.caption b{font-size:17px;letter-spacing:-.03em}
+.caption span,.caption small{color:#b5cad9;font-size:13px}
+.deck{gap:5px}
+.studio .deck button{background:#162f42;border:1px solid #355065}
+.studio .deck button:hover{background:#24465d}
+.studio .deck [data-do=play]:has(span){width:auto;padding:0 14px}
+.studio .deck [data-do=play] svg{fill:currentColor}
+.studio #speed{padding:0 4px;width:79px;font:bold 14px Inter,Arial}
+.studio #volume{padding:0;accent-color:var(--accent);width:73px;background:none;border:none}
+#pointer,.tapmark{position:absolute;z-index:4000;left:0;top:0;pointer-events:none;opacity:0}
+#pointer svg{width:29px;height:29px;stroke:#111e2b;fill:#fff;stroke-width:1.4;filter:drop-shadow(1px 3px 4px #0007);margin:-4px 0 0 -5px}
+.tapmark,#pointer.touch{width:38px;height:38px;margin:-19px;border:2px solid var(--accent);border-radius:50%;background:#ffc43626}
+#pointer.touch:before{content:'';position:absolute;inset:12px;background:var(--accent);border-radius:50%}
+#pointer.touch svg{display:none}
+.studio.maximized{width:100vw;height:100dvh;border:none;border-radius:0}
+@media(max-width:1050px){
+.studio #controls{flex-direction:column;align-items:stretch;padding:16px 22px;gap:8px}
+.caption>div,.deck{justify-content:space-between}
+.caption span{display:block}
+}
+@media(max-width:800px){
+.studio{width:100vw;height:100dvh;border:0;border-radius:0}
+.studio .bar{padding:max(4px,env(safe-area-inset-top)) 12px 4px;font-size:13px}
+.studio #stage{padding:0 12px}
+.studio #stage .paper{padding:15px;font-size:14px}
+.studio #stage .project0.scene3{padding:0 0 6px}
+.viewport{padding:6px 1px 12px}
+.studio #controls{padding:12px 12px max(9px,env(safe-area-inset-bottom))}
+.studio .line{padding:8px 0}
+.caption b{font-size:15px}
+}
+@media(max-width:590px){
+.signals{flex-direction:column;align-items:stretch;min-height:99px;justify-content:flex-start;gap:5px}
+#status{padding:6px 12px;align-self:start;font-size:12px}
+#toast{max-width:none;padding:5px 10px;border-radius:12px;font-size:12px;line-height:1.35}
+#toast small{font-size:11px}
+.studio .deck{display:grid;grid-template-columns:repeat(4,44px) 1fr 44px;gap:3px}
+.studio #controls .deck button{width:44px;padding:0}
+.studio #speed{width:100%;font-size:13px}
+.deck [data-do=play] span{display:none}
+.studio .deck [data-do=sound]{grid-row:2}
+.studio #volume{grid-row:2;grid-column:2/-1;width:100%;height:44px}
+.studio .deck [data-do=full]{grid-column:6;grid-row:1}
+.studio .caption{min-height:60px}
+.studio #controls{gap:1px;padding-inline:8px}
+}
+@media(max-height:530px) and (min-width:591px){
+.studio{height:100dvh;width:100vw;border-radius:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.studio .bar{position:absolute;right:5px;top:3px;z-index:5;padding:0}
+#heading{display:none}
+.signals{min-height:54px;padding-right:46px}
+#toast{padding:4px 10px;font-size:11px}
+#status{padding:6px 10px;font-size:12px}
+.studio #controls{padding:7px 10px;gap:4px;flex-direction:row;align-items:center}
+.caption b,.caption span{display:none}
+.studio #volume{width:60px}
+}
+@media print{.studio .signals,.studio #pointer,.tapmark{display:none!important}.studio .viewport{display:block!important;overflow:visible}.studio #stage .paper{box-shadow:none;border:none;color:black;background:white}.studio #stage .paper button{display:none}.studio #controls{display:none!important}}
+.studio #geo img.leaflet-image-layer{filter:none}
+.studio #geo .leaflet-overlay-pane svg{width:auto;height:auto;stroke:none}
+.studio #geo .leaflet-overlay-pane path{stroke:#ffc339;stroke-width:5}
+.studio .viewport{position:relative}
+.studio .outgoing{margin:0!important}
+.studio .paper{position:relative}
+.studio .project0.scene3 #geo{background:#142433}
+@media(max-width:590px){.studio #controls .deck{grid-template-columns:repeat(4,44px) minmax(68px,1fr) 44px;gap:2px}}
+@media(max-width:360px){.studio .deck select{padding:0}.studio .caption b{font-size:14px}.studio .caption small{font-size:12px}}
