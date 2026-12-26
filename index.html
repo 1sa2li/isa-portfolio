@@ -6,8 +6,8 @@
 <meta property="og:title" content="Isa Ali | Web Development &amp; E-Commerce Operations">
 <meta property="og:description" content="Try five interactive projects built around day-to-day retail and logistics work.">
 <meta property="og:type" content="website"><meta property="og:image" content="https://1sa2li.github.io/isa-portfolio/linkedin.png">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="portfolio.css?v=5"><link rel="stylesheet" href="player.css?v=5">
-<script defer src="portfolio.js?v=5"></script></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="portfolio.css?v=6"><link rel="stylesheet" href="player.css?v=5">
+<script defer src="portfolio.js?v=6"></script></head>
 <body><a href="#projects" class="skip">Skip to projects</a>
 <header><div class="wrap spread">
 <a class="brand" href="#home"><img width="35" height="35" src="mark.svg" alt="">Isa Ali</a>
@@ -45,5 +45,72 @@
 <a href="mailto:isahussain2040@gmail.com">isahussain2040@gmail.com ↗</a>
 <div class="row"><a href="tel:+97337117493">+973 3711 7493</a><a href="https://wa.me/97337117493">WhatsApp</a><a href="resume.pdf?v=isa2" download="Isa Ali CV.pdf">Download CV</a></div></div></section>
 </main>
+<template id="bulkProject">
+<article class="split bulkProject" id="bulk-printing">
+<div>
+<div class="eyebrow">02 &nbsp; / &nbsp; Business process automation</div>
+<h3>Bulk Order Printing System</h3>
+<p>A serverless logistics automation platform that integrates Asana with Shopify’s order printing workflow, featuring automated search query generation, multi-user order reservations, bulk status updates, and optimized invoice printing.</p>
+<div class="techTags"><span>Cloudflare Workers</span><span>Durable Objects</span><span>Asana API</span><span>Shopify</span></div>
+<small class="privateLabel">Private Enterprise Application</small>
+<div class="row"><button class="primary" data-bulk="video"><i data-i="play"></i>Watch video</button><button data-bulk="details">Project details</button></div>
+</div>
+<div class="scene"><div class="panel">
+<div class="spread panelhead"><b><i data-i="printer"></i>Print queue</b><small>Sample</small></div>
+<div class="spread line"><b>#DEMO-401</b><span class="badge">Purchased</span></div>
+<div class="spread line"><b>#DEMO-402</b><span class="badge">Purchased</span></div>
+<div class="spread line"><b>#DEMO-403</b><span class="badge pending">Reserved</span></div>
+<div class="spread line"><small>Awaiting print confirmation</small><b>1 order</b></div>
+</div></div></article></template>
+<template id="bulkDetails">
+<div class="bulkCase">
+<div class="spread"><div class="eyebrow">Private Enterprise Application</div><span class="badge">Completed &amp; Deployed</span></div>
+<p class="bulkMeta">Full-Stack Developer &nbsp; · &nbsp; December 2026</p>
+<div class="techTags"><span>Full-Stack Web Application</span><span>Business Process Automation</span><span>API Integration</span></div>
+<h3>Overview</h3>
+<p>I built a printing system for a logistics team. It gives each shipping employee a batch of paid orders to print and keeps the Asana task status tied to the invoices they actually printed.</p>
+<figure class="bulkVideo"><video controls playsinline preload="none" poster="printing-poster.jpg" aria-label="Simulated bulk order printing walkthrough with on-screen explanations" src="Bulk-Order-Printing.mp4"></video><figcaption>Simulated workflow · Fictional orders · 32 seconds</figcaption></figure>
+<h3>Problem</h3>
+<p>Employees copied order numbers from Asana, built a Shopify search by hand, printed invoices and updated each task individually. Two people could print the same order before either had updated Asana. Large batches made omissions and status errors harder to catch, and long invoices often spilled onto extra pages.</p>
+<h3>Solution</h3>
+<p>I separated reserving an order from marking it as printed. The server reserves eligible orders for one employee, and the app builds the Shopify search. After printing, the employee confirms the invoices that came out successfully. The backend checks each task again before changing its stage to <b>Purchased</b>.</p>
+<h3>Features</h3>
+<details open><summary>Exclusive reservations and partial completion</summary>Employees choose a batch limit of 25, 50 or 100. Reservations last one hour, survive sign-out and can be released manually. If an invoice fails to print, the employee can confirm the others without losing the pending order.</details>
+<details><summary>Asana retrieval and validation</summary>The app pages through Asana results, supports alternative retrieval methods and checks the relevant project, payment stage, assignment and completion status. It removes duplicate order numbers and skips unrelated tasks.</details>
+<details><summary>Shopify search and compact A4 printing</summary>One click copies the order numbers joined by OR. Employees can open Shopify Orders directly. I also customized a Shopify Bulk Edit invoice template to fit more line items on A4 while keeping quantities and descriptions legible.</details>
+<details><summary>Access controls and error recovery</summary>The Worker validates individual access keys, limits API operations and checks reservation ownership. Cloudflare Secrets keeps integration credentials off the client. The system handles timeouts, permission errors and safe retries. Results distinguish successful updates, previously processed orders, changed tasks and failures.</details>
+<details><summary>Arabic and English interface</summary>I adapted the responsive layout of my BHO portal for Arabic and English, with right-to-left and left-to-right layouts. Employees can choose from 14 themes, light and dark modes and four font sizes. Local storage remembers their preferences.</details>
+<h3>System Architecture</h3>
+<figure class="bulkFlow" aria-label="Order printing architecture">
+<div class="flowTop"><div>Shipping employee<small>Web application</small></div><span>↔<small>Search &amp; print</small></span><div>Shopify<small>Orders &amp; A4 invoices</small></div></div>
+<div class="flowLink">↕ <small>Reserve and confirm</small></div>
+<div class="worker">Cloudflare Workers<small>Authenticate · Validate · Generate query</small></div>
+<div class="flowBottom"><div><span>↕</span>Durable Objects<small>Reservation ownership<br>SQLite-backed storage</small></div><div><span>↕</span>Asana REST API<small>Read paid orders<br>Update selected tasks</small></div></div>
+</figure>
+<p>Cloudflare Workers handles the API requests. Durable Objects coordinates access to shared reservation state so simultaneous requests cannot claim the same order. The employee controls the Shopify search and printing step.</p>
+<h3>Technology Stack</h3>
+<dl>
+<dt>Frontend</dt><dd>HTML5, CSS3, vanilla JavaScript, responsive layouts, local storage and RTL/LTR internationalization.</dd>
+<dt>Backend</dt><dd>Serverless JavaScript on Cloudflare Workers, Durable Objects, SQLite-backed storage and REST APIs.</dd>
+<dt>Integrations</dt><dd>Asana REST API, Shopify Admin Search and custom invoice templates.</dd>
+<dt>Delivery</dt><dd>Git, GitHub, Wrangler, Node.js automated tests and continuous deployment through CI/CD.</dd>
+</dl>
+<h3>Workflow</h3>
+<ol>
+<li>Sign in with an individual access key.</li>
+<li>Retrieve and filter eligible paid orders from Asana.</li>
+<li>Reserve an available batch for the signed-in employee.</li>
+<li>Generate a Shopify search such as <code>#DEMO-401 OR #DEMO-402</code>.</li>
+<li>Copy the query into Shopify Orders.</li>
+<li>Verify the matches and print the invoices.</li>
+<li>Select the printed orders individually or confirm the whole batch.</li>
+<li>Recheck ownership and task eligibility on the server.</li>
+<li>Move eligible confirmed tasks to <b>Purchased</b> in Asana.</li>
+<li>Remove successful orders from the active reservation.</li>
+</ol>
+<h3>Business Impact</h3>
+<p>The team now follows one process for bulk printing. Employees spend less time copying order numbers and updating tasks, and can divide large batches with less risk of duplicate printing. Confirming only printed orders improves status accuracy. The compact invoice layout also reduces unnecessary paper use.</p>
+</div></template>
+
 <dialog aria-labelledby="heading"><div class="spread bar"><b id="heading"></b><button aria-label="Close" id="close">×</button></div><div id="stage"></div><div id="controls" class="row"></div></dialog>
 </body></html>

@@ -160,3 +160,42 @@ h1{font-size:min(20vw,110px);transform:none;width:auto;text-align:center;margin:
 #theme{padding:0 12px}
 }
 @media print{:root{--ink:black;--gray:black;--base:white;--card:white}}
+/* Private project case study */
+.techTags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.techTags span{border-radius:5px;border:1px solid var(--edge);background:var(--base);color:var(--blue);padding:4px 8px;font-size:12px;font-weight:700}
+.bulkProject .privateLabel{margin:0 0 12px}
+.bulkProject .badge.pending{background:var(--fog);color:var(--blue)}
+.bulkProject .panelhead i,.bulkProject button i{display:contents}
+.bulkProject .line small{margin:0}
+.bulkCase{font-size:15px;line-height:1.65}
+.bulkCase h3{font-size:25px;margin:28px 0 9px}
+.bulkCase .eyebrow,.bulkCase p,.bulkCase figure{margin:0}
+.bulkCase .bulkMeta,.bulkCase .bulkVideo{margin:16px 0}
+.bulkCase video{display:block;background:var(--fog);width:100%;aspect-ratio:16/9;border-radius:7px}
+.bulkCase figcaption{color:var(--gray);font-size:12px;margin-top:6px}
+.bulkCase dl{display:grid;grid-template-columns:118px 1fr;gap:10px}
+.bulkCase dt,.bulkCase li::marker,.bulkCase code{font-weight:bold;color:var(--blue)}
+.bulkCase dd,.bulkCase ol{margin:0;color:var(--gray)}
+.bulkCase ol{padding-left:24px}
+.bulkCase li{padding:3px 0 3px 6px}
+.bulkCase .bulkFlow{padding:20px;background:var(--fog);border-radius:7px;margin:16px 0;font-weight:700;text-align:center;line-height:1.4}
+.bulkFlow small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+.flowTop,.flowBottom{display:grid;grid-template-columns:1fr 118px 1fr;gap:8px;align-items:center}
+.flowTop>div,.flowBottom>div,.worker{background:var(--card);padding:12px 6px;border:1px solid var(--edge);border-radius:7px}
+.flowTop span,.flowBottom span,.flowLink{color:var(--blue);font-size:22px}
+.flowLink{display:flex;align-items:center;justify-content:center;gap:6px;width:42%;margin:6px 0}
+.worker{border-color:var(--action);color:var(--blue)}
+.flowBottom{grid-template-columns:1fr 1fr;align-items:stretch;margin-top:38px}
+.flowBottom>div{position:relative}
+.flowBottom span{position:absolute;top:-35px;left:0;width:100%}
+dialog:has(.bulkCase) #controls{display:none}
+@media(max-width:580px){
+.bulkCase dl,.flowTop{grid-template-columns:1fr}
+.bulkCase .bulkFlow{padding:12px;font-size:14px}
+.flowTop span{font-size:0}
+.flowTop span:before{content:'↕';font-size:19px}
+.flowTop span small{display:inline;margin-left:6px}
+.flowTop>div:first-child{grid-row:3}
+.flowLink{width:100%}
+.bulkFlow small{font-size:12px}
+}

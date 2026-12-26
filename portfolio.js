@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s)
 const icons = {
+ printer:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11h1',
  pin:'M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
  menu:'M3 6h18M3 12h18M3 18h18',arrow:'M3 12h18m-7-7 7 7-7 7',
@@ -47,9 +48,13 @@ try{choice=localStorage.getItem('isa-theme')||choice}catch{}
 theme(choice)
 switcher.onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark')
 $('#work').innerHTML=projects.map(([name,category,key,intro,problem,solution,tech,features],i)=>`
-<article class="split"><div><div class="eyebrow">0${i+1} &nbsp; / &nbsp; ${category}</div><h3>${name}</h3><p>${intro}</p>
+<article class="split"><div><div class="eyebrow">0${i===0?1:i+2} &nbsp; / &nbsp; ${category}</div><h3>${name}</h3><p>${intro}</p>
 <small>${tech}</small><div class="row">${i<5?`<button class="primary" data-demo="${i}">${icon('play')}Interactive demo</button>`:''}<button data-info="${i}">Project details</button></div></div>
 <div class="scene">${panel(i)}</div></article>`).join('')
+// Preserve the five simulator IDs while featuring Printing beside BHO.
+const bulkCard=$('#bulkProject').content.cloneNode(true)
+bulkCard.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i))
+$('#work article').after(bulkCard)
 const modal=$('dialog')
 $('#close').onclick=()=>modal.close()
 let demoScript
@@ -63,6 +68,20 @@ function demo(i){
 $('#work').onclick=e=>{
  const b=e.target.closest('button')
  if(!b)return
+ if(b.dataset.bulk){
+  $('#heading').textContent=$('#bulk-printing h3').textContent
+  $('#stage').replaceChildren($('#bulkDetails').content.cloneNode(true))
+  $('#controls').replaceChildren()
+  const video=$('.bulkCase video')
+  modal.addEventListener('close',()=>{video.pause();video.removeAttribute('src');video.load()},{once:true})
+  modal.showModal()
+  $('#stage').scrollTop=0
+  if(b.dataset.bulk==='video'){
+   video.scrollIntoView({block:'center',behavior:'instant'})
+   video.play().catch(()=>video.focus())
+  }
+  return
+ }
  if(b.dataset.demo)return demo(+b.dataset.demo)
  const i=+b.dataset.info,p=projects[i]
  $('#heading').textContent=p[0]
